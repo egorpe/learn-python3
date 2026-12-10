@@ -12,24 +12,30 @@ Fill the =____= parts of the code below.
 
 #+begin_src python
 # Let's create an empty list
-my_list = ____
+my_list = []
 
 # Let's add some values
-my_list.____("Python")
-my_list.____("is ok")
-my_list.____("sometimes")
+my_list.append("Python")
+my_list.append("is ok")
+my_list.append("sometimes")
 
 # Let's remove 'sometimes'
-my_list.____("sometimes")
+my_list.remove("sometimes")
 
 # Let's change the second item
-my_list[____] = "is neat"
+my_list[1] = "is neat"
 #+end_src
+
+#+RESULTS:
 
 #+begin_src python
 # Let's verify that it's correct
 assert my_list == ["Python", "is neat"]
+"All assertions pass"
 #+end_src
+
+#+RESULTS:
+: 'All assertions pass'
 
 * 2. Create a new list without modifiying the original one
 :PROPERTIES:
@@ -39,15 +45,25 @@ assert my_list == ["Python", "is neat"]
 original = ["I", "am", "learning", "hacking", "in"]
 #+end_src
 
+#+RESULTS:
+
 #+begin_src python
 # Your implementation here
-modified = 
+modified = original.copy()
+modified.append("Python")
+modified[3] = "lists"
 #+end_src
+
+#+RESULTS:
 
 #+begin_src python
 assert original == ["I", "am", "learning", "hacking", "in"]
 assert modified == ["I", "am", "learning", "lists", "in", "Python"]
+"All assertions pass"
 #+end_src
+
+#+RESULTS:
+: 'All assertions pass'
 
 * 3. Create a merged sorted list
 :PROPERTIES:
@@ -59,12 +75,22 @@ list2 = [6.2, 0, 14, 1]
 list3 = [0.9]
 #+end_src
 
+#+RESULTS:
+
 #+begin_src python
 # Your implementation here
-my_list = 
+my_list = list1 + list2 + list3
+my_list.sort(reverse=True)
 #+end_src
+
+#+RESULTS:
 
 #+begin_src python
 print(my_list)
 assert my_list == [14, 12, 6.2, 6, 5, 1, 0.9, 0]
+"All assertions pass"
 #+end_src
+
+#+RESULTS:
+: [14, 12, 6.2, 6, 5, 1, 0.9, 0]
+: 'All assertions pass'
