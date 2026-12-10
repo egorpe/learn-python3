@@ -18,14 +18,24 @@ sports_hobby = "gym"
 age = 82
 #+end_src
 
-#+begin_src python
-# Your implementation
-my_dict = 
-#+end_src
+#+RESULTS:
 
 #+begin_src python
-assert my_dict == {"name": "John Doe", "age": 82, "hobbies": ["Python", "gym"]}
+# Your implementation
+my_dict = {"name": f"{first_name} {last_name}", "age": age, "hobbies": [favorite_hobby, sports_hobby]}
 #+end_src
+
+#+RESULTS:
+
+#+begin_src python
+print(my_dict)
+assert my_dict == {"name": "John Doe", "age": 82, "hobbies": ["Python", "gym"]}
+"All assertios pass"
+#+end_src
+
+#+RESULTS:
+: {'name': 'John Doe', 'age': 82, 'hobbies': ['Python', 'gym']}
+: 'All assertios pass'
 
 * 2. Accessing and merging dictionaries
 :PROPERTIES:
@@ -43,11 +53,26 @@ dict2 = {"key1": 123, "special_key": "secret"}
 dict3 = dict([("key2", 456), ("keyX", "X")])
 #+end_src
 
+#+RESULTS:
+
 #+begin_src python
 # 'Your impelementation'
-my_dict = 
-special_value = 
+my_dict = {}
+my_dict.update(dict1)
+my_dict.update(dict2)
+my_dict.update(dict3)
+special_value = my_dict.pop("special_key")
+print(my_dict)
+print(dict1)
+print(dict2)
+print(dict3)
 #+end_src
+
+#+RESULTS:
+: {'key1': 123, 'key2': 456, 'keyX': 'X'}
+: {'key1': 'This is not that hard', 'key2': 'Python is still cool'}
+: {'key1': 123, 'special_key': 'secret'}
+: {'key2': 456, 'keyX': 'X'}
 
 #+begin_src python
 assert my_dict == {"key1": 123, "key2": 456, "keyX": "X"}
@@ -57,4 +82,8 @@ assert special_value == "secret"
 assert dict1 == {"key1": "This is not that hard", "key2": "Python is still cool"}
 assert dict2 == {"key1": 123, "special_key": "secret"}
 assert dict3 == {"key2": 456, "keyX": "X"}
+"All assertions pass"
 #+end_src
+
+#+RESULTS:
+: 'All assertions pass'
