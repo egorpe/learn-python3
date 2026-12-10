@@ -18,14 +18,22 @@ b = 3
 c = 2
 #+end_src
 
+#+RESULTS:
+
 #+begin_src python
 # Your formula here:
-result = 
+result = 6 * a**3 - (8 * b**2) / (4 * c) + 11
 #+end_src
+
+#+RESULTS:
 
 #+begin_src python
 assert result == 50
+"All assertions pass"
 #+end_src
+
+#+RESULTS:
+: 'All assertions pass'
 
 * 2. Floating point pitfalls
 :PROPERTIES:
@@ -35,7 +43,12 @@ Show that =0.1 + 0.2 == 0.3=
 
 #+begin_src python
 # Your solution here
-
+from decimal import Decimal
 # This won't work:
 # assert 0.1 + 0.2 == 0.3
+assert Decimal("0.1") + Decimal("0.2") == Decimal("0.3")
+"All assertions pass"
 #+end_src
+
+#+RESULTS:
+: 'All assertions pass'

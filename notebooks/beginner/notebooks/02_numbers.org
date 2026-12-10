@@ -17,6 +17,9 @@ my_int = 6
 print(f"value: {my_int}, type: {type(my_int)}")
 #+end_src
 
+#+RESULTS:
+: value: 6, type: <class 'int'>
+
 ** =float=
 :PROPERTIES:
 :CUSTOM_ID: float
@@ -26,6 +29,9 @@ my_float = float(my_int)
 print(f"value: {my_float}, type: {type(my_float)}")
 #+end_src
 
+#+RESULTS:
+: value: 6.0, type: <class 'float'>
+
 Note that division of =int=s produces =float=:
 
 #+begin_src python
@@ -33,14 +39,21 @@ print(1 / 1)
 print(6 / 5)
 #+end_src
 
-Be aware of the binary floating-point pitfalls (see
-[[#decimal][Decimal]] for workaround):
+#+RESULTS:
+: 1.0
+: 1.2
+
+Be aware of the binary floating-point pitfalls (see [[#decimal][Decimal]] for workaround):
 
 #+begin_src python
 val = 0.1 + 0.1 + 0.1
 print(val == 0.3)
 print(val)
 #+end_src
+
+#+RESULTS:
+: False
+: 0.30000000000000004
 
 ** Floor division =//=, modulus =%=, power =**=
 :PROPERTIES:
@@ -50,21 +63,32 @@ print(val)
 7 // 5
 #+end_src
 
+#+RESULTS:
+: 1
+
 #+begin_src python
 7 % 5
 #+end_src
+
+#+RESULTS:
+: 2
 
 #+begin_src python
 2**3
 #+end_src
 
+#+RESULTS:
+: 8
+
 ** [[https://docs.python.org/3/library/decimal.html][=decimal.Decimal=]]
 :PROPERTIES:
-:CUSTOM_ID: decimaldecimal
+:CUSTOM_ID: decimal
 :END:
 #+begin_src python
 from decimal import Decimal
 #+end_src
+
+#+RESULTS:
 
 #+begin_src python
 from_float = Decimal(0.1)
@@ -72,11 +96,18 @@ from_str = Decimal("0.1")
 print(f"from float: {from_float}\nfrom string: {from_str}")
 #+end_src
 
+#+RESULTS:
+: from float: 0.1000000000000000055511151231257827021181583404541015625
+: from string: 0.1
+
 #+begin_src python
 my_decimal = Decimal("0.1")
 sum_of_decimals = my_decimal + my_decimal + my_decimal
 print(sum_of_decimals == Decimal("0.3"))
 #+end_src
+
+#+RESULTS:
+: True
 
 ** Operator precedence in calculations
 :PROPERTIES:
@@ -89,3 +120,7 @@ change the execution order:
 print(1 + 2**2 * 3 / 6)  # 1 + 4 * 3 / 6 == 1 + 12 / 6 == 1 + 2
 print((1 + 2**2) * 3 / 6)
 #+end_src
+
+#+RESULTS:
+: 3.0
+: 2.5
