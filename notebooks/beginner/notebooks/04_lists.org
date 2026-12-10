@@ -1,0 +1,169 @@
+#+TITLE: Lists
+#+PROPERTY: header-args:python :session *python-lists*
+* [[https://docs.python.org/3/library/stdtypes.html#lists][Lists]]
+:PROPERTIES:
+:CUSTOM_ID: lists
+:END:
+#+begin_src python
+my_empty_list = []
+print(f"empty list: {my_empty_list}, type: {type(my_empty_list)}")
+#+end_src
+
+#+begin_src python
+list_of_ints = [1, 2, 6, 7]
+list_of_misc = [0.2, 5, "Python", "is", "still fun", "!"]
+print(f"lengths: {len(list_of_ints)} and {len(list_of_misc)}")
+#+end_src
+
+** Accessing values
+:PROPERTIES:
+:CUSTOM_ID: accessing-values
+:END:
+#+begin_src python
+my_list = ["Python", "is", "still", "cool"]
+print(my_list[0])
+print(my_list[3])
+#+end_src
+
+#+begin_src python
+coordinates = [[12.0, 13.3], [0.6, 18.0], [88.0, 1.1]]  # two dimensional
+print(f"first coordinate: {coordinates[0]}")
+print(f"second element of first coordinate: {coordinates[0][1]}")
+#+end_src
+
+** Updating values
+:PROPERTIES:
+:CUSTOM_ID: updating-values
+:END:
+#+begin_src python
+my_list = [0, 1, 2, 3, 4, 5]
+my_list[0] = 99
+print(my_list)
+
+# remove first value
+del my_list[0]
+print(my_list)
+#+end_src
+
+** Checking if certain value is present in list
+:PROPERTIES:
+:CUSTOM_ID: checking-if-certain-value-is-present-in-list
+:END:
+#+begin_src python
+languages = ["Java", "C++", "Go", "Python", "JavaScript"]
+if "Python" in languages:
+    print("Python is there!")
+#+end_src
+
+#+begin_src python
+if 6 not in [1, 2, 3, 7]:
+    print("number 6 is not present")
+#+end_src
+
+** List are mutable
+:PROPERTIES:
+:CUSTOM_ID: list-are-mutable
+:END:
+#+begin_src python
+original = [1, 2, 3]
+modified = original
+modified[0] = 99
+print(f"original: {original}, modified: {modified}")
+#+end_src
+
+You can get around this by creating new =list=:
+
+#+begin_src python
+original = [1, 2, 3]
+modified = list(original)  # Note list()
+# Alternatively, you can use copy method
+# modified = original.copy()
+modified[0] = 99
+print(f"original: {original}, modified: {modified}")
+#+end_src
+
+** =list.append()=
+:PROPERTIES:
+:CUSTOM_ID: listappend
+:END:
+#+begin_src python
+my_list = [1]
+my_list.append("ham")
+print(my_list)
+#+end_src
+
+** =list.remove()=
+:PROPERTIES:
+:CUSTOM_ID: listremove
+:END:
+#+begin_src python
+my_list = ["Python", "is", "sometimes", "fun"]
+my_list.remove("sometimes")
+print(my_list)
+
+# If you are not sure that the value is in list, better to check first:
+if "Java" in my_list:
+    my_list.remove("Java")
+else:
+    print("Java is not part of this story.")
+#+end_src
+
+** =list.sort()=
+:PROPERTIES:
+:CUSTOM_ID: listsort
+:END:
+#+begin_src python
+numbers = [8, 1, 6, 5, 10]
+numbers.sort()
+print(f"numbers: {numbers}")
+
+numbers.sort(reverse=True)
+print(f"numbers reversed: {numbers}")
+
+words = ["this", "is", "a", "list", "of", "words"]
+words.sort()
+print(f"words: {words}")
+#+end_src
+
+** =sorted(list)=
+:PROPERTIES:
+:CUSTOM_ID: sortedlist
+:END:
+While =list.sort()= sorts the list in-place, =sorted(list)= returns a
+new list and leaves the original untouched:
+
+#+begin_src python
+numbers = [8, 1, 6, 5, 10]
+sorted_numbers = sorted(numbers)
+print(f"{numbers=}, {sorted_numbers=}")
+#+end_src
+
+** =list.extend()=
+:PROPERTIES:
+:CUSTOM_ID: listextend
+:END:
+#+begin_src python
+first_list = ["beef", "ham"]
+second_list = ["potatoes", 1, 3]
+first_list.extend(second_list)
+print(f"{first_list=}, {second_list=}")
+#+end_src
+
+Alternatively you can also extend lists by summing them:
+
+#+begin_src python
+first = [1, 2, 3]
+second = [4, 5]
+first += second  # same as: first = first + second
+print(f"{first=}")
+#+end_src
+
+** =list.reverse()=
+:PROPERTIES:
+:CUSTOM_ID: listreverse
+:END:
+#+begin_src python
+my_list = ["a", "b", "ham"]
+my_list.reverse()
+print(my_list)
+#+end_src

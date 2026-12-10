@@ -1,0 +1,75 @@
+#+TITLE: Functions Exercise
+#+PROPERTY: header-args:python :session *python-functions-exercise*
+* 1. Fill the missing pieces of the =count_even_numbers= function
+:PROPERTIES:
+:CUSTOM_ID: 1-fill-the-missing-pieces-of-the-count_even_numbers-function
+:END:
+Fill =____= pieces of the =count_even_numbers= implemention in order to
+pass the assertions. You can assume that =numbers= argument is a list of
+integers.
+
+#+begin_src python
+____ count_even_numbers(numbers):
+    count = 0
+    for num in ____:
+        if ____ % 2 == ____:
+            count += ____
+    _____ _____
+#+end_src
+
+#+begin_src python
+assert count_even_numbers([1, 2, 3, 4, 5, 6]) == 3
+assert count_even_numbers([1, 3, 5, 7]) == 0
+assert count_even_numbers([-2, 2, -10, 8]) == 4
+#+end_src
+
+* 2. Searching for wanted people
+:PROPERTIES:
+:CUSTOM_ID: 2-searching-for-wanted-people
+:END:
+Implement =find_wanted_people= function which takes a list of names
+(strings) as argument. The function should return a list of names which
+are present both in =WANTED_PEOPLE= and in the name list given as
+argument to the function.
+
+#+begin_src python
+WANTED_PEOPLE = ["John Doe", "Clint Eastwood", "Chuck Norris"]
+#+end_src
+
+#+begin_src python
+# Your implementation here
+#+end_src
+
+#+begin_src python
+people_to_check1 = ["Donald Duck", "Clint Eastwood", "John Doe", "Barack Obama"]
+wanted1 = find_wanted_people(people_to_check1)
+assert len(wanted1) == 2
+assert "John Doe" in wanted1
+assert "Clint Eastwood" in wanted1
+
+people_to_check2 = ["Donald Duck", "Mickey Mouse", "Zorro", "Superman", "Robin Hood"]
+wanted2 = find_wanted_people(people_to_check2)
+assert wanted2 == []
+#+end_src
+
+* 3. Counting average length of words in a sentence
+:PROPERTIES:
+:CUSTOM_ID: 3-counting-average-length-of-words-in-a-sentence
+:END:
+Create a function =average_length_of_words= which takes a string as an
+argument and returns the average length of the words in the string. You
+can assume that there is a single space between each word and that the
+input does not have punctuation. The result should be rounded to one
+decimal place (hint: see
+[[https://docs.python.org/3/library/functions.html#round][=round=]]).
+
+#+begin_src python
+# Your implementation here
+#+end_src
+
+#+begin_src python
+assert average_length_of_words("only four lett erwo rdss") == 4
+assert average_length_of_words("one two three") == 3.7
+assert average_length_of_words("one two three four") == 3.8
+assert average_length_of_words("") == 0
+#+end_src

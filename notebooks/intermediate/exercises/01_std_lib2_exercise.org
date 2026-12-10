@@ -1,0 +1,144 @@
+#+TITLE: Std Lib2 Exercise
+#+PROPERTY: header-args:python :session *python-std-lib2-exercise*
+* 1. Let's mock things!
+:PROPERTIES:
+:CUSTOM_ID: 1-lets-mock-things
+:END:
+Below you can see =get_wiki_article= function which is a very simple
+implementation for fetching an article from wikipedia. Your task is to
+mock it's implementation such that it's going to always return
+='Python is cool!'=. However, note that you should be able to check
+which argument is given to =urlopen= when =get_wiki_article= is called.
+
+*Note*: =get_content_of_url= uses
+[[https://docs.python.org/3/library/urllib.html#module-urllib][=urrlib=]],
+which is part of the Standard Library, for creating a HTTP request.
+Usually it's preferable to use
+[[http://docs.python-requests.org/en/master/][=requests=]] library (not
+part of the Standard Library) for such operations. Actually, =requests=
+uses =urllib= under the hood so it's good to know what's happening when
+you start using =requests= - or maybe you have already used it.
+
+#+begin_src python
+from urllib.request import urlopen
+
+
+def get_wiki_article(name):
+    url = f"https://en.wikipedia.org/wiki/{name}"
+    response = urlopen(url)
+    content = str(response.read())
+    return content
+#+end_src
+
+#+begin_src python
+# Your implementation here
+#+end_src
+
+Let's verify it works as expected.
+
+#+begin_src python
+article = "Python_(programming_language)"
+res = get_wiki_article(article)
+assert "Guido van Rossum" not in res, "Guido is still there!"
+assert res == "Python is cool!"
+urlopen.assert_called_with(
+    "https://en.wikipedia.org/wiki/Python_(programming_language)"
+)
+
+print("All good!")
+#+end_src
+
+* 2. The power of =collections= module
+:PROPERTIES:
+:CUSTOM_ID: 2-the-power-of-collections-module
+:END:
+** 2.1 Creating a namedtuple
+:PROPERTIES:
+:CUSTOM_ID: 21-creating-a-namedtuple
+:END:
+Create a namedtuple =Car= which has fields =price=, =mileage=, and
+=brand=.
+
+#+begin_src python
+# Your implemenation here
+#+end_src
+
+Let's test it.
+
+#+begin_src python
+car1 = Car(25000, 2000, "BMW")
+assert car1.price == 25000
+assert car1.mileage == 2000
+assert car1.brand == "BMW"
+assert isinstance(car1, tuple)
+
+# Note that indexing works also!
+# This means that if you change a tuple into a namedtuple,
+# the change will be backwards compatible.
+assert car1[2] == "BMW"
+
+print("All good!")
+#+end_src
+
+The power of namedtuples is their simplicity. If =Car= would have been
+implemented as a class, the implementation would have been notably
+longer. However, if you would need to be able to e.g. change the
+=mileage= or =price= during the lifetime of a =Car= instance, consider
+using =class= because =tuples= are immutable.
+
+** 2.2 dict of dicts
+:PROPERTIES:
+:CUSTOM_ID: 22-dict-of-dicts
+:END:
+Implement a =name_mapping= function which takes a collection of names as
+argument.
+
+**** The specification for =name_mapping=
+:PROPERTIES:
+:CUSTOM_ID: the-specification-for-name_mapping
+:END:
+- you can assume that all the elements in the names collection are
+  strings
+- if the provided names collection is empty, returns an empty dict
+- returns a dictionary of dictionaries
+  - outer dictionary should contain keys =vowel= and =consonant=
+  - =vowel= and =consonant= keys should have dictionaries of names
+    (keys) and their occurences (values) as values
+  - names belong to either =vowel= or =consonant= based on their first
+    letter
+  - vowels are defined by the =VOWELS= constant
+  - if there are only names starting with a vowel, =consonant= key
+    should not be present in the return value (same applies vice versa)
+- see the tests below for complete examples
+
+Tip: =defaultdict= and =Counter= may be helpful here :)
+
+#+begin_src python
+VOWELS = ("a", "e", "i", "o", "u")
+#+end_src
+
+#+begin_src python
+def name_mapping(names):
+    # Your implementation here
+#+end_src
+
+Let's verify that it works correctly!
+
+#+begin_src python
+names = ("Alice", "John", "Lisa", "John", "Eric", "Waldo", "annie", "Alice", "John")
+expected = {
+    "consonant": {"John": 3, "Waldo": 1, "Lisa": 1},
+    "vowel": {"Alice": 2, "annie": 1, "Eric": 1},
+}
+assert name_mapping(names) == expected
+print("First ok!")
+
+only_consonants = ("John", "Doe", "Doe")
+expected2 = {"consonant": {"John": 1, "Doe": 2}}
+assert name_mapping(only_consonants) == expected2
+print("Second ok!")
+
+assert name_mapping([]) == {}
+
+print("All ok!")
+#+end_src

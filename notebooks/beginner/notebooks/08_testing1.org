@@ -1,0 +1,108 @@
+#+TITLE: Testing1
+#+PROPERTY: header-args:python :session *python-testing1*
+* Testing with [[https://docs.pytest.org/en/latest/][pytest]] - part 1
+:PROPERTIES:
+:CUSTOM_ID: testing-with-pytest---part-1
+:END:
+** Why to write tests?
+:PROPERTIES:
+:CUSTOM_ID: why-to-write-tests
+:END:
+- Who wants to perform manual testing?
+- When you fix a bug or add a new feature, tests are a way to verify
+  that you did not break anything on the way
+- If you have clear requirements, you can have matching test(s) for each
+  requirement
+- You don't have to be afraid of refactoring
+- Tests document your implementation - they show other people use cases
+  of your implementation
+- This list is endless...
+
+** [[https://en.wikipedia.org/wiki/Test-driven_development][Test-driven development]] aka TDD
+:PROPERTIES:
+:CUSTOM_ID: test-driven-development-aka-tdd
+:END:
+In short, the basic idea of TDD is to write tests before writing the
+actual implementation. Maybe the most significant benefit of the
+approach is that the developer focuses on writing tests which match with
+what the program should do. Whereas if the tests are written after the
+actual implementation, there is a high risk for rushing tests which just
+show green light for the already written logic.
+
+Tests are first class citizens in modern, agile software development,
+which is why it's important to start thinking TDD early during your
+Python learning path.
+
+The workflow of TDD can be summarized as follows:
+
+1. Add a test case(s) for the change / feature / bug fix you are going
+   to implement
+2. Run all tests and check that the new one fails
+3. Implement required changes
+4. Run tests and verify that all pass
+5. Refactor
+
+*** Running pytest inside notebooks
+:PROPERTIES:
+:CUSTOM_ID: running-pytest-inside-notebooks
+:END:
+These are the steps required to run pytest inside Jupyter cells. You can
+copy the content of this cell to the top of your notebook which contains
+tests.
+
+#+begin_src python
+# Let's make sure pytest and ipytest packages are installed
+# ipytest is required for running pytest inside Jupyter notebooks
+import sys
+
+!{sys.executable} -m pip install pytest
+!{sys.executable} -m pip install ipytest
+
+# These are needed for running pytest inside Jupyter notebooks
+import ipytest
+
+ipytest.autoconfig()
+#+end_src
+
+** =pytest= test cases
+:PROPERTIES:
+:CUSTOM_ID: pytest-test-cases
+:END:
+Let's consider we have a function called =sum_of_three_numbers= for
+which we want to write a test.
+
+#+begin_src python
+def sum_of_three_numbers(num1, num2, num3):
+    return num1 + num2 + num3
+#+end_src
+
+Pytest test cases are actually quite similar as you have already seen in
+the exercises. Most of the exercises are structured like pytest test
+cases by dividing each exercise into three cells:
+
+1. Setup the variables used in the test
+2. Your implementation
+3. Verify that your implementation does what is wanted by using
+   assertions
+
+See the example test case below to see the similarities between the
+exercises and common structure of test cases.
+
+#+begin_src python
+%%ipytest
+
+def test_sum_of_three_numbers():
+    # 1. Setup the variables used in the test
+    num1 = 2
+    num2 = 3
+    num3 = 5
+    
+    # 2. Call the functionality you want to test
+    result = sum_of_three_numbers(num1, num2, num3)
+    
+    # 3. Verify that the outcome is expected
+    assert result == 10
+#+end_src
+
+Now go ahead and change the line ~assert result == 10~ such that the
+assertion fails to see the output of a failed test.

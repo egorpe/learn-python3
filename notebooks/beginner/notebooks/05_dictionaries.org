@@ -1,0 +1,183 @@
+#+TITLE: Dictionaries
+#+PROPERTY: header-args:python :session *python-dictionaries*
+* [[https://docs.python.org/3/library/stdtypes.html#dict][Dictionaries]]
+:PROPERTIES:
+:CUSTOM_ID: dictionaries
+:END:
+Collections of =key=-=value= pairs.
+
+#+begin_src python
+my_empty_dict = {}  # alternative: my_empty_dict = dict()
+print(f"dict: {my_empty_dict}, type: {type(my_empty_dict)}")
+#+end_src
+
+** Initialization
+:PROPERTIES:
+:CUSTOM_ID: initialization
+:END:
+#+begin_src python
+dict1 = {"value1": 1.6, "value2": 10, "name": "John Doe"}
+dict2 = dict(value1=1.6, value2=10, name="John Doe")
+
+print(dict1)
+print(dict2)
+
+print(f"equals: {dict1 == dict2}")
+print(f"length: {len(dict1)}")
+#+end_src
+
+** =dict.keys(), dict.values(), dict.items()=
+:PROPERTIES:
+:CUSTOM_ID: dictkeys-dictvalues-dictitems
+:END:
+#+begin_src python
+print(f"keys: {dict1.keys()}")
+print(f"values: {dict1.values()}")
+print(f"items: {dict1.items()}")
+#+end_src
+
+** Accessing and setting values
+:PROPERTIES:
+:CUSTOM_ID: accessing-and-setting-values
+:END:
+#+begin_src python
+my_dict = {}
+my_dict["key1"] = "value1"
+my_dict["key2"] = 99
+my_dict["key1"] = "new value"  # overriding existing value
+print(my_dict)
+print(f"value of key1: {my_dict['key1']}")
+#+end_src
+
+Accessing a nonexistent key will raise =KeyError= (see
+[[#dict_get][=dict.get()=]] for workaround):
+
+#+begin_src python
+# print(my_dict['nope'])
+#+end_src
+
+** Deleting
+:PROPERTIES:
+:CUSTOM_ID: deleting
+:END:
+#+begin_src python
+my_dict = {"key1": "value1", "key2": 99, "keyX": "valueX"}
+del my_dict["keyX"]
+print(my_dict)
+
+# Usually better to make sure that the key exists (see also pop() and popitem())
+key_to_delete = "my_key"
+if key_to_delete in my_dict:
+    del my_dict[key_to_delete]
+else:
+    print(f"{key_to_delete} is not in {my_dict}")
+#+end_src
+
+** Dictionaries are mutable
+:PROPERTIES:
+:CUSTOM_ID: dictionaries-are-mutable
+:END:
+#+begin_src python
+my_dict = {"ham": "good", "carrot": "semi good"}
+my_other_dict = my_dict
+my_other_dict["carrot"] = "super tasty"
+my_other_dict["sausage"] = "best ever"
+print(f"{my_dict=}\nother: {my_other_dict}")
+print(f"equals: {my_dict == my_other_dict}")
+#+end_src
+
+Create a new =dict= if you want to have a copy:
+
+#+begin_src python
+my_dict = {"ham": "good", "carrot": "semi good"}
+my_other_dict = dict(my_dict)
+my_other_dict["beer"] = "decent"
+print(f"{my_dict=}\nother: {my_other_dict}")
+print(f"equals: {my_dict == my_other_dict}")
+#+end_src
+
+** =dict.get()=
+:PROPERTIES:
+:CUSTOM_ID: dictget
+:END:
+Returns =None= if =key= is not in =dict=. However, you can also specify
+=default= return value which will be returned if =key= is not present in
+the =dict=.
+
+#+begin_src python
+my_dict = {"a": 1, "b": 2, "c": 3}
+value_of_d = my_dict.get("d")
+print(f"d: {value_of_d}")
+
+value_of_d = my_dict.get("d", "my default value")
+print(f"d: {value_of_d}")
+#+end_src
+
+** =dict.pop()=
+:PROPERTIES:
+:CUSTOM_ID: dictpop
+:END:
+#+begin_src python
+my_dict = dict(food="ham", drink="beer", sport="football")
+print(f"dict before pops: {my_dict}")
+
+food = my_dict.pop("food")
+print(f"food: {food}")
+print(f"dict after popping food: {my_dict}")
+
+food_again = my_dict.pop("food", "default value for food")
+print(f"food again: {food_again}")
+print(f"dict after popping food again: {my_dict}")
+#+end_src
+
+** =dict.setdefault()=
+:PROPERTIES:
+:CUSTOM_ID: dictsetdefault
+:END:
+Returns the =value= of =key= defined as first parameter. If the =key= is
+not present in the dict, adds =key= with default value (second
+parameter).
+
+#+begin_src python
+my_dict = {"a": 1, "b": 2, "c": 3}
+a = my_dict.setdefault("a", "my default value")
+d = my_dict.setdefault("d", "my default value")
+print(f"a: {a}\nd: {d}\nmy_dict: {my_dict}")
+#+end_src
+
+** =dict.update()=
+:PROPERTIES:
+:CUSTOM_ID: dictupdate
+:END:
+Merge two =dict=s
+
+#+begin_src python
+dict1 = {"a": 1, "b": 2}
+dict2 = {"c": 3}
+dict1.update(dict2)
+print(dict1)
+
+# If they have same keys:
+dict1.update({"c": 4})
+print(dict1)
+#+end_src
+
+** The keys of a =dict= have to be immutable
+:PROPERTIES:
+:CUSTOM_ID: the-keys-of-a-dict-have-to-be-immutable
+:END:
+Thus you can not use e.g. a =list= or a =dict= as key because they are
+mutable types
+
+:
+
+#+begin_src python
+# bad_dict = {['my_list'], 'value'}  # Raises TypeError
+#+end_src
+
+Values can be mutable
+
+#+begin_src python
+good_dict = {"my key": ["Python", "is", "still", "cool"]}
+print(good_dict)
+#+end_src

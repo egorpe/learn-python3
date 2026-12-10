@@ -1,0 +1,145 @@
+#+TITLE: Testing2 Exercise
+#+PROPERTY: header-args:python :session *python-testing2-exercise*
+#+begin_src python
+# Let's make sure pytest and ipytest packages are installed
+# ipytest is required for running pytest inside Jupyter notebooks
+import sys
+
+!{sys.executable} -m pip install pytest
+!{sys.executable} -m pip install ipytest
+
+# These are needed for running pytest inside Jupyter notebooks
+import ipytest
+import pytest
+
+ipytest.autoconfig()
+#+end_src
+
+* 1. Finalize test cases
+:PROPERTIES:
+:CUSTOM_ID: 1-finalize-test-cases
+:END:
+The testing part of the =TodoList= implementation is incomplete. Fill
+=____= parts of the tests.
+
+#+begin_src python
+class TodoNotFound(Exception):
+    pass
+
+
+class TodoList:
+    def __init__(self):
+        self._todo = {}
+        self._done = {}
+        self._task_counter = 1
+
+    @property
+    def todo_tasks(self):
+        return self._todo
+
+    @property
+    def done_tasks(self):
+        return self._done
+
+    def add(self, task):
+        self._todo[self._task_counter] = task
+        self._task_counter += 1
+
+    def complete(self, number):
+        if number not in self._todo:
+            raise TodoNotFound(f"{number} not in todos")
+
+        task = self._todo.pop(number)
+        self._done[number] = task
+
+    def remove(self, number):
+        if number not in self._todo:
+            raise TodoNotFound(f"{number} not in todos")
+
+        del self._todo[number]
+#+end_src
+
+Finalize tests for =TodoList=.
+
+#+begin_src python
+%%ipytest
+
+
+@pytest.____
+def todo_list():
+    tl = TodoList()
+    tl.add('buy milk')
+    tl.add('take dog out')
+    tl.add('learn pytest fixtures')
+    ____ ____
+
+
+def test_todo_tasks_property(todo_list):
+    todo = todo_list.todo_tasks
+    assert todo == {
+        1: 'buy milk',
+        2: 'take dog out',
+        3: 'learn pytest fixtures'
+    }
+
+
+def test_add(____):
+    todo_list.add('check pytest docs')
+    todos = todo_list.todo_tasks
+    assert todos[4] == ____
+
+
+def test_complete(todo_list):
+    # Make sure there is not done tasks yet
+    assert not todo_list.done_tasks
+
+    todo_list.complete(3)
+    done = todo_list.____
+    todo = todo_list.____
+    assert done[3] == 'learn pytest fixtures'
+    assert 3 not in ____
+
+
+def test_complete_with_unknown_task_number(todo_list):
+    # This is how you can test that a certain exception is raised
+    with pytest.raises(TodoNotFound):
+        todo_list.complete(10)
+
+
+def test_remove(todo_list):
+    todo_list.remove(1)
+    done = todo_list.done_tasks
+    todo = todo_list.todo_tasks
+
+    assert 1 not in ____
+    # Make sure it was not moved to done
+    ____ not done
+
+
+def test_remove_with_unknown_task_number(todo_list):
+    with pytest.____(____):
+        todo_list.remove(12)
+#+end_src
+
+* 2. Testing the [[https://en.wikipedia.org/wiki/Fibonacci_number][Fibonacci numbers]]
+:PROPERTIES:
+:CUSTOM_ID: 2-testing-the-fibonacci-numbers
+:END:
+Implement a test for the =fibonacci= function. Use
+=pytest.mark.parametrize= and test at least with numbers: 0, 1, 2, 3,
+and 10. You can find the expected results and more information about the
+Fibonacci numbers
+[[https://en.wikipedia.org/wiki/Fibonacci_number][here]].
+
+#+begin_src python
+def fibonacci(number):
+    if number in [0, 1]:
+        return number
+    return fibonacci(number - 1) + fibonacci(number - 2)
+#+end_src
+
+#+begin_src python
+%%ipytest
+
+# Your implementation here
+#+end_src

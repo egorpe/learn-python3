@@ -1,0 +1,153 @@
+#+TITLE: Conditionals
+#+PROPERTY: header-args:python :session *python-conditionals*
+* Conditionals
+:PROPERTIES:
+:CUSTOM_ID: conditionals
+:END:
+** Testing truth value
+:PROPERTIES:
+:CUSTOM_ID: testing-truth-value
+:END:
+*** =bool=
+:PROPERTIES:
+:CUSTOM_ID: bool
+:END:
+#+begin_src python
+print(f"type of True and False: {type(True)}")
+#+end_src
+
+#+begin_src python
+print(f"0: {bool(0)}, 1: {bool(1)}")
+print(f"empty list: {bool([])}, list with values: {bool(['woop'])}")
+print(f"empty dict: {bool({})}, dict with values: {bool({'Python': 'cool'})}")
+#+end_src
+
+*** ~==, !=, >, <, >=, <=~
+:PROPERTIES:
+:CUSTOM_ID: -----
+:END:
+#+begin_src python
+print(f"{1 == 0}")
+print(f"{1 != 0}")
+print(f"{1 > 0}")
+print(f"{1 > 1}")
+print(f"{1 < 0}")
+print(f"{1 < 1}")
+print(f"{1 >= 0}")
+print(f"{1 >= 1}")
+print(f"{1 <= 0}")
+print(f"{1 <= 1}")
+#+end_src
+
+You can combine these:
+
+#+begin_src python
+print(f"{1 <= 2 <= 3}")
+#+end_src
+
+*** =and, or, not=
+:PROPERTIES:
+:CUSTOM_ID: and-or-not
+:END:
+#+begin_src python
+python_is_cool = True
+java_is_cool = False
+empty_list = []
+secret_value = 3.14
+#+end_src
+
+#+begin_src python
+print(f"Python and java are both cool: {python_is_cool and java_is_cool}")
+print(f"secret_value and python_is_cool: {secret_value and python_is_cool}")
+#+end_src
+
+#+begin_src python
+print(f"Python or java is cool: {python_is_cool or java_is_cool}")
+print(f"{1 >= 1.1 or 2 < 1.4}")
+#+end_src
+
+#+begin_src python
+print(f"Java is not cool: {not java_is_cool}")
+#+end_src
+
+You can combine multiple statements, execution order is from left to
+right. You can control the execution order by using brackets.
+
+#+begin_src python
+print(bool(not java_is_cool or secret_value and python_is_cool or empty_list))
+print(bool(not (java_is_cool or secret_value and python_is_cool or empty_list)))
+#+end_src
+
+** =if=
+:PROPERTIES:
+:CUSTOM_ID: if
+:END:
+#+begin_src python
+statement = True
+if statement:
+    print("statement is True")
+
+if not statement:
+    print("statement is not True")
+#+end_src
+
+#+begin_src python
+empty_list = []
+# With if and elif, conversion to `bool` is implicit
+if empty_list:
+    print("empty list will not evaluate to True")  # this won't be executed
+#+end_src
+
+#+begin_src python
+val = 3
+if 0 <= val < 1 or val == 3:
+    print("Value is positive and less than one or value is three")
+#+end_src
+
+** =if-else=
+:PROPERTIES:
+:CUSTOM_ID: if-else
+:END:
+#+begin_src python
+my_dict = {}
+if my_dict:
+    print("there is something in my dict")
+else:
+    print("my dict is empty :(")
+#+end_src
+
+** =if-elif-else=
+:PROPERTIES:
+:CUSTOM_ID: if-elif-else
+:END:
+#+begin_src python
+val = 88
+if val >= 100:
+    print("value is equal or greater than 100")
+elif val > 10:
+    print("value is greater than 10 but less than 100")
+else:
+    print("value is equal or less than 10")
+#+end_src
+
+You can have as many =elif= statements as you need. In addition, =else=
+at the end is not mandatory.
+
+#+begin_src python
+greeting = "Hello fellow Pythonista!"
+language = "Italian"
+
+if language == "Swedish":
+    greeting = "Hejsan!"
+elif language == "Finnish":
+    greeting = "Latua perkele!"
+elif language == "Spanish":
+    greeting = "Hola!"
+elif language == "German":
+    greeting = "Guten Tag!"
+
+print(greeting)
+#+end_src
+
+For more detailed overview about conditionals, check this
+[[https://realpython.com/python-conditional-statements/][tutorial from Real Python]].

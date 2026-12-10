@@ -1,0 +1,172 @@
+#+TITLE: Idiomatic Dicts
+#+PROPERTY: header-args:python :session *python-idiomatic-dicts*
+* Idiomatic dictionaries
+:PROPERTIES:
+:CUSTOM_ID: idiomatic-dictionaries
+:END:
+** =get= - default value of a non existing key while accessing
+:PROPERTIES:
+:CUSTOM_ID: get---default-value-of-a-non-existing-key-while-accessing
+:END:
+Especially handy if you're unsure about the presence of a key.
+
+#+begin_src python
+my_dict = {"a": 1, "b": 2, "c": 3}
+#+end_src
+
+Don't do it like this.
+
+#+begin_src python
+if "g" in my_dict:
+    value = my_dict["g"]
+else:
+    value = "some default value"
+print(value)
+#+end_src
+
+Or like this.
+
+#+begin_src python
+try:
+    value = my_dict["g"]
+except KeyError:
+    value = "some default value"
+print(value)
+#+end_src
+
+*** Do it like this!
+:PROPERTIES:
+:CUSTOM_ID: do-it-like-this
+:END:
+#+begin_src python
+value = my_dict.get("g", "some default value")
+print(value)
+#+end_src
+
+Note that if you don't provide the default value for =get=, the return
+value will be =None= if the key is not present in the dictionary
+
+#+begin_src python
+value = my_dict.get("g")
+print(value is None)
+#+end_src
+
+** =setdefault= - same as =get= but also sets the value if not present
+:PROPERTIES:
+:CUSTOM_ID: setdefault---same-as-get-but-also-sets-the-value-if-not-present
+:END:
+Don't do it like this.
+
+#+begin_src python
+my_dict = {"a": 1, "b": 2, "c": 3}
+
+key = "g"
+if key in my_dict:
+    value = my_dict[key]
+else:
+    value = "some default value"
+    my_dict[key] = value
+
+print(value)
+print(my_dict)
+#+end_src
+
+*** Let's do it like this!
+:PROPERTIES:
+:CUSTOM_ID: lets-do-it-like-this
+:END:
+#+begin_src python
+my_dict = {"a": 1, "b": 2, "c": 3}
+
+key = "g"
+value = my_dict.setdefault(key, "some default value")
+
+print(value)
+print(my_dict)
+#+end_src
+
+** Comprehensions
+:PROPERTIES:
+:CUSTOM_ID: comprehensions
+:END:
+Let's say we have a collection of numbers and we want to store those as
+a dictionary where the number is key and it's square is the value.
+
+#+begin_src python
+numbers = (1, 5, 10)
+#+end_src
+
+Don't do it like this.
+
+#+begin_src python
+squares = {}
+for num in numbers:
+    squares[num] = num**2
+print(squares)
+#+end_src
+
+*** Do it like this!
+:PROPERTIES:
+:CUSTOM_ID: do-it-like-this
+:END:
+#+begin_src python
+squares = {num: num**2 for num in numbers}
+print(squares)
+#+end_src
+
+*** Another example
+:PROPERTIES:
+:CUSTOM_ID: another-example
+:END:
+#+begin_src python
+keys = ("a", "b", "c")
+values = [True, 100, "John Doe"]
+#+end_src
+
+Don't do it like this.
+
+#+begin_src python
+my_dict = {}
+for idx, key in enumerate(keys):
+    my_dict[key] = values[idx]
+print(my_dict)
+#+end_src
+
+*** Do it like this!
+:PROPERTIES:
+:CUSTOM_ID: do-it-like-this
+:END:
+#+begin_src python
+my_dict = {k: v for k, v in zip(keys, values)}
+print(my_dict)
+
+# Or even like this:
+my_dict2 = dict(zip(keys, values))
+
+assert my_dict2 == my_dict
+#+end_src
+
+** Looping
+:PROPERTIES:
+:CUSTOM_ID: looping
+:END:
+#+begin_src python
+my_dict = {"age": 83, "is gangster": True, "name": "John Doe"}
+#+end_src
+
+Don't do it like this.
+
+#+begin_src python
+for key in my_dict:
+    val = my_dict[key]
+    print(f"key: {key:15s} value: {val}")
+#+end_src
+
+*** Do it like this!
+:PROPERTIES:
+:CUSTOM_ID: do-it-like-this
+:END:
+#+begin_src python
+for key, val in my_dict.items():
+    print(f"key: {key:15s} value: {val}")
+#+end_src

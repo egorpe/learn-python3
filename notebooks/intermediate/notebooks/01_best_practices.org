@@ -1,0 +1,460 @@
+#+TITLE: Best Practices
+#+PROPERTY: header-args:python :session *python-best-practices*
+* Best practices in development
+:PROPERTIES:
+:CUSTOM_ID: best-practices-in-development
+:END:
+** One virtual environment per project
+:PROPERTIES:
+:CUSTOM_ID: one-virtual-environment-per-project
+:END:
+
+*** Why
+:PROPERTIES:
+:CUSTOM_ID: why
+:END:
+- Isolation
+- Different projects have different dependency versions
+- You don't want to mess up the system Python
+
+*** Tooling
+:PROPERTIES:
+:CUSTOM_ID: tooling
+:END:
+=poetry= is currently the recommended tool for dependency management but
+[[https://packaging.python.org/guides/tool-recommendations/#application-dependency-management]["consider other tools such as pip when poetry does not meet your use case"]].
+If =poetry= doesn't fit your use case, I recommend using
+=virtualenvwrapper= for managing virtual environments and =pip= for
+package management. On the other hand, if you're working on only a
+couple of projects, built-in
+[[https://docs.python.org/3/library/venv.html][=venv=]] will do just
+fine.
+
+**** [[https://python-poetry.org/docs/][=poetry=]]
+:PROPERTIES:
+:CUSTOM_ID: poetry
+:END:
+- Basically combines =pip=, =virtualenv=, and packaging facilities under
+  single CLI
+- [[https://python-poetry.org/docs/pyproject/][pyproject.toml]] which
+  replaces the need for requirements.txt and requirements-dev.txt
+- poetry.lock which pins dependencies, this means deterministic builds
+
+**** [[https://virtualenvwrapper.readthedocs.io/en/latest/][=virtualenvwrapper=]]
+:PROPERTIES:
+:CUSTOM_ID: virtualenvwrapper
+:END:
+- If you are using Windows command prompt:
+  [[https://pypi.org/project/virtualenvwrapper-win/][=virtualenvwrapper-win=]]
+- Like the name suggests, a wrapper around
+  [[https://pypi.org/project/virtualenv/][=virtualenv=]]
+- Eases the workflow for creating, deleting, and (de)activating your
+  virtual environments
+
+**** [[https://github.com/pyenv/pyenv][=pyenv=]]
+:PROPERTIES:
+:CUSTOM_ID: pyenv
+:END:
+- Easily change global / per project Python version
+- Also a tool for installing different Python versions (also different
+  runtimes available, e.g. [[https://pypy.org/][PyPy]])
+- Useful if you'll need to work with different Python versions
+
+** Test your code
+:PROPERTIES:
+:CUSTOM_ID: test-your-code
+:END:
+
+*** Why
+:PROPERTIES:
+:CUSTOM_ID: why
+:END:
+- No surprises (especially in production)
+- Make sure that everything works as expected
+- Make sure that old stuff works as expected after introducing new
+  features (regression)
+- Tests give you confidence while refactoring
+- Good tests demonstrate the use cases of application, i.e. they also
+  document the implementation\\
+- ...
+
+*** Tooling
+:PROPERTIES:
+:CUSTOM_ID: tooling
+:END:
+**** [[https://docs.pytest.org/en/latest/][=pytest=]]
+:PROPERTIES:
+:CUSTOM_ID: pytest
+:END:
+There's [[https://docs.python.org/3/library/unittest.html][=unittest=]]
+module in Python Standard Library but the go-to test runner nowadays is
+definitely =pytest=.
+
+Some reasons to use =pytest=:
+
+- [[https://docs.pytest.org/en/latest/fixture.html#fixture][=fixtures=]]
+  for writing reusable testing code
+- [[https://docs.pytest.org/en/latest/example/markers.html][=markers=]]
+  for splitting tests to different groups (e.g. smoke, run only on CI
+  machine, etc) or skipping tests in certain conditions
+- [[https://docs.pytest.org/en/latest/goodpractices.html#test-discovery][Automatic test discovery]]
+- [[https://docs.pytest.org/en/latest/customize.html][Configurability]]
+- Active development of plugins, to mention a few:
+  - [[https://pytest-cov.readthedocs.io/en/latest/][=pytest-cov=]] for
+    coverage reporting
+  - [[https://github.com/pytest-dev/pytest-xdist][=pytest-xdist=]] for
+    speeding up test suit run time with parallelization
+  - see [[https://github.com/pytest-dev][complete list]] of plugins
+    maintained by =pytest=
+- Ease of
+  [[https://docs.pytest.org/en/latest/writing_plugins.html][writing own plugins]]
+
+**** [[https://tox.readthedocs.io/en/latest/][=tox=]]
+:PROPERTIES:
+:CUSTOM_ID: tox
+:END:
+=tox= makes it simple to test your code against different Python
+interpreter/runtime and dependency versions. This is important when
+you're writing software which should support different Python versions,
+which is usually the case with library-like packages. On the other hand,
+if you're developing, say, a web application which will be deployed to a
+known target platform, testing against multiple different versions is
+usually not necessary. However, =tox= makes it also possible to
+configure, for example, linting as part of =tox= run. Thus, =tox= may
+simplify the development workflow significantly by wrapping multiple
+different operations under a single command.
+
+** Write high quality code
+:PROPERTIES:
+:CUSTOM_ID: write-high-quality-code
+:END:
+
+*** Why
+:PROPERTIES:
+:CUSTOM_ID: why
+:END:
+- Easy to read
+- Better maintainability
+- Better quality == less bugs
+
+#+begin_src python
+import this
+#+end_src
+
+*** Tooling - code formatters
+:PROPERTIES:
+:CUSTOM_ID: tooling---code-formatters
+:END:
+[[https://www.python.org/dev/peps/pep-0008/?][PEP8]] (see also
+[[https://pep8.org/]["for humans version"]]) describes the style
+guidelines for Python code, you should follow them. Luckily, there are
+awesome tools that handle this for you while you focus on writing code,
+not formatting it.
+
+**** [[https://black.readthedocs.io/en/stable/][=black=]]
+:PROPERTIES:
+:CUSTOM_ID: black
+:END:
+- This is the go-to formatter of the Python community
+
+*** Tooling - linters
+:PROPERTIES:
+:CUSTOM_ID: tooling---linters
+:END:
+Automatic code formatting is great but in addition to that, you should
+use static analyzer (linter) to detect potential pitfalls in your code.
+
+**** [[https://beta.ruff.rs/docs/][=ruff=]]
+:PROPERTIES:
+:CUSTOM_ID: ruff
+:END:
+- Most comprehensive linter. As a bonus, it's extremely fast.
+
+*** Tooling - pre-commit
+:PROPERTIES:
+:CUSTOM_ID: tooling---pre-commit
+:END:
+**** [[https://pre-commit.com/][=pre-commit=]]
+:PROPERTIES:
+:CUSTOM_ID: pre-commit
+:END:
+Ideally, all project contributors should follow the best practices of
+the project, let it be e.g. respecting PEP8 or making sure there's no
+linting errors or security vulnerabilities in their change sets.
+However, as code formatters and linters are (mainly) local tools, this
+can not be guaranteed. =pre-commit= let's you configure
+(.pre-commit-config.yaml file) a set of hooks that will be run as pre
+actions to a commit/push. After a developer has called once
+=pre-commit install=, these hooks will be then automatically ran prior
+each commit/push.
+
+- Run formatting before commit
+- Fail the commit in case linting errors
+- Even exercise the test suite before the code ends up to remote (might
+  be time consuming in most scenarios though)
+- Easy to configure
+  [[https://pre-commit.com/#new-hooks][your own hooks]]
+- And use the
+  [[https://github.com/pre-commit/pre-commit-hooks][existing ones]]
+- There's also
+  [[https://pre-commit.com/#pre-commit-during-push][pre-push option]]
+- Written in Python but supports also other languages, such as Ruby, Go,
+  and Rust
+- Less failed CI builds!
+
+** Structure your code and projects
+:PROPERTIES:
+:CUSTOM_ID: structure-your-code-and-projects
+:END:
+
+*** Why
+:PROPERTIES:
+:CUSTOM_ID: why
+:END:
+- Package and module structure gives an overview about the project
+- Modular design == better reusability
+
+*** How
+:PROPERTIES:
+:CUSTOM_ID: how
+:END:
+Some general guidelines:
+
+- Don't put too much stuff into one module
+- Split project into packages
+- Be consistent with your naming conventions
+
+A few words about structuring your projects. If you're developing, say,
+a relative big business application, it makes sense to separate some of
+the non-core business logic packages into a separate project and publish
+that as separate package. This way the "main" repository doesn't get
+bloated and it's more approachable for newcomers. Additionally, there's
+a change that you (or someone else) can easily reuse this "separated"
+package in the future, which is often the case e.g. for different kinds
+of utility functionalities.
+
+Let's take a practical example. If your team has two different
+applications which interact with the same third party, it's beneficial
+to implement a separate client library for communication with it. This
+way a change is needed only in one place (in the client library) if the
+third party decides to make a backwards incompatible change in their
+API.
+
+*** Tooling
+:PROPERTIES:
+:CUSTOM_ID: tooling
+:END:
+**** [[https://cookiecutter.readthedocs.io/en/latest/][=cookiecutter=]]
+:PROPERTIES:
+:CUSTOM_ID: cookiecutter
+:END:
+
+Cookiecutter is a tool which let's you create projects from predefined
+templates.
+
+- Rapid set-up of new projects, no need to copy paste from existing ones
+- Consistent development practices across all projects (project
+  structure as well as e.g. =pre-commit=, =tox=, and CI configuration)
+- You can create one yourself or use some of the
+  [[https://cookiecutter.readthedocs.io/en/latest/readme.html#python][existing ones]]
+- Written in Python but is applicable for non-Python projects as well,
+  even non-programming related directory and file structures
+
+** Use continuous integration and deployment
+:PROPERTIES:
+:CUSTOM_ID: use-continuous-integration-and-deployment
+:END:
+
+CI & CD belong to the best practices of software development without
+controversy, no matter what is the technology stack used for
+development. From Python point of view, CI is the place where we want to
+make sure that the other best practices described above are followed.
+For example, in bigger projects, it may not be even practical/possible
+to run the full test suite on developer's machine.
+
+*** Why
+:PROPERTIES:
+:CUSTOM_ID: why
+:END:
+- Make sure the tests pass
+- CI is the place where it's possible to run also some time consuming
+  tests which the impatient developers prefer to skip on their local
+  machines
+- Make sure there's no linting errors
+- Ideally, the place to test against all target versions and platforms
+- Overall, CI is the last resort for automatically ensuring the quality
+- Manual deployments are time consuming and error-prone, CD is automated
+  and deterministic
+- You want to automate as much as possible, human time is expensive
+- Minimize the time required for code reviews - what could be detected
+  with automatic tools, should be detected by using those tools. Human
+  time is expensive.
+
+*** Tooling
+:PROPERTIES:
+:CUSTOM_ID: tooling
+:END:
+Tooling depends on which git repository manager option you've chosen and
+what kind of requirements you have. For example:
+
+- [[https://github.com/features/actions][GitHub Actions]]
+- If you're using Gitlab, it also has
+  [[https://about.gitlab.com/features/gitlab-ci-cd/][integrated CI/CD]]
+- Same for
+  [[https://www.atlassian.com/continuous-delivery/continuous-integration-tutorial][BitBucket]]
+
+** Utilize the capabitilies of your editor
+:PROPERTIES:
+:CUSTOM_ID: utilize-the-capabitilies-of-your-editor
+:END:
+*** Why
+:PROPERTIES:
+:CUSTOM_ID: why
+:END:
+- Efficient and fluent development
+- There's plenty of tools to make your daily programming easier, why
+  would you not use them
+
+*** Tooling
+:PROPERTIES:
+:CUSTOM_ID: tooling
+:END:
+As there's a number of different editors and IDEs available, not to
+mention that everyone has their own preferences, I'll just focus on
+highlighting some of the features of my favorite IDE, PyCharm, which I
+highly recommend for Python development.
+
+**** [[https://www.jetbrains.com/help/pycharm/quick-start-guide.html][PyCharm]]
+:PROPERTIES:
+:CUSTOM_ID: pycharm
+:END:
+- Good integration with =pytest=, e.g. run single tests / test classes /
+  test modules
+- Git integration (in case you don't like command line)
+- Easy to configure to use automatic formatting, e.g
+  [[https://github.com/ambv/black#pycharm][=black=]]
+- Intuitive searching capabilities
+- Refactoring features
+- Debugger
+- Jupyter Notebook integration
+- Free community edition already contains all you need
+
+** Use existing solutions
+:PROPERTIES:
+:CUSTOM_ID: use-existing-solutions
+:END:
+
+*** Why
+:PROPERTIES:
+:CUSTOM_ID: why
+:END:
+- Python Standard Library is extensive - and stable!
+- There are over 150k packages in [[https://pypi.org/][PyPI]]
+- Someone has most likely solved the problem you're trying to solve
+- Spend 5 minutes doing a google research before starting to solve a new
+  problem, e.g. [[https://stackoverflow.com/][stackoverflow]] is a
+  magical place.
+
+** Learn how to debug efficiently
+:PROPERTIES:
+:CUSTOM_ID: learn-how-to-debug-efficiently
+:END:
+
+*** Why
+:PROPERTIES:
+:CUSTOM_ID: why
+:END:
+- You won't write completely stable code anyway - impossible looking
+  conditions will occur.
+- When something is not working as expected, there are plenty of tools
+  out there to help you figure out what's going on.
+
+*** Tooling - debuggers
+:PROPERTIES:
+:CUSTOM_ID: tooling---debuggers
+:END:
+**** [[https://docs.python.org/3/library/pdb.html][=pdb=]]
+:PROPERTIES:
+:CUSTOM_ID: pdb
+:END:
+- Part of the Standard Library
+- Sufficient for most use cases
+
+**** [[https://pypi.org/project/ipdb/][=ipdb=]]
+:PROPERTIES:
+:CUSTOM_ID: ipdb
+:END:
+- Feature rich =pdb= with similar API
+
+**** [[https://pypi.org/project/pdbpp/][=pdb++=]]
+:PROPERTIES:
+:CUSTOM_ID: pdb
+:END:
+- Drop-in replacement for =pdb= with additional features
+
+*** Tooling - profilers
+:PROPERTIES:
+:CUSTOM_ID: tooling---profilers
+:END:
+**** [[https://bloomberg.github.io/memray/][=memray=]]
+:PROPERTIES:
+:CUSTOM_ID: memray
+:END:
+- Probably the only memory profiler you'll ever need
+
+**** [[https://github.com/benfred/py-spy][=py-spy=]]
+:PROPERTIES:
+:CUSTOM_ID: py-spy
+:END:
+- Profile running Python program without the need for modifying the
+  source code or restarting the target process
+- Potential tool for identifying problems of e.g. a web application in
+  production
+
+*** Tooling - runtime error tracking
+:PROPERTIES:
+:CUSTOM_ID: tooling---runtime-error-tracking
+:END:
+These are especially useful with web applications as you'll get
+reports - and notifications - of runtime exceptions with full tracebacks
+and variable values. This information is often enough for identifying
+the root cause of the problem, which is a huge benefit considering the
+time required for implementing and deploying the fix.
+
+**** [[https://docs.sentry.io/?platform=python][Sentry]]
+:PROPERTIES:
+:CUSTOM_ID: sentry
+:END:
+- Complete stack traces with relevant variable (=locals()=) values
+- Browser and OS information of the client
+- Support for other languages as well
+
+*** Tooling - misc
+:PROPERTIES:
+:CUSTOM_ID: tooling---misc
+:END:
+**** Use logging instead of prints
+:PROPERTIES:
+:CUSTOM_ID: use-logging-instead-of-prints
+:END:
+
+- [[https://docs.python.org/3/library/logging.html][=logging=]] is part
+  of the Standard Library
+- With logging you can redirect the output to a file
+- Logs are usually the first place to look at after an end user reports
+  an issue
+- You can specify the runtime level - no need to remove the debug prints
+
+*** General guidelines
+:PROPERTIES:
+:CUSTOM_ID: general-guidelines
+:END:
+- If you're building applications, use the latest Python.
+- If you're building libraries, make sure they support also older Python
+  versions.
+- Develop in branches. Even if you're the only person in the project,
+  branching makes it possible to easily switch between different
+  features / bug fixes.
+- If you're not developing alone, practice code reviews. It's one of the
+  best ways to learn for both parties.
+- Document your master pieces

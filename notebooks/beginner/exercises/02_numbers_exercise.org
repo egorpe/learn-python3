@@ -1,0 +1,37 @@
+#+TITLE: Numbers Exercise
+#+PROPERTY: header-args:python :session *python-numbers-exercise*
+* 1. Creating formulas
+:PROPERTIES:
+:CUSTOM_ID: 1-creating-formulas
+:END:
+Write the following mathematical formula in Python:
+
+\begin{align} result = 6a^3 - \frac{8b^2 }{4c} + 11 \end{align}
+
+#+begin_src python
+a = 2
+b = 3
+c = 2
+#+end_src
+
+#+begin_src python
+# Your formula here:
+result = 
+#+end_src
+
+#+begin_src python
+assert result == 50
+#+end_src
+
+* 2. Floating point pitfalls
+:PROPERTIES:
+:CUSTOM_ID: 2-floating-point-pitfalls
+:END:
+Show that ~0.1 + 0.2 == 0.3~
+
+#+begin_src python
+# Your solution here
+
+# This won't work:
+# assert 0.1 + 0.2 == 0.3
+#+end_src

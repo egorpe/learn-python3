@@ -1,0 +1,87 @@
+#+TITLE: Numbers
+#+PROPERTY: header-args:python :session *python-numbers*
+* [[https://docs.python.org/3/library/stdtypes.html#numeric-types-int-float-complex][Numbers]]
+:PROPERTIES:
+:CUSTOM_ID: numbers
+:END:
+** =int=
+:PROPERTIES:
+:CUSTOM_ID: int
+:END:
+#+begin_src python
+my_int = 6
+print(f"value: {my_int}, type: {type(my_int)}")
+#+end_src
+
+** =float=
+:PROPERTIES:
+:CUSTOM_ID: float
+:END:
+#+begin_src python
+my_float = float(my_int)
+print(f"value: {my_float}, type: {type(my_float)}")
+#+end_src
+
+Note that division of =int=s produces =float=:
+
+#+begin_src python
+print(1 / 1)
+print(6 / 5)
+#+end_src
+
+Be aware of the binary floating-point pitfalls (see
+[[#decimal][Decimal]] for workaround):
+
+#+begin_src python
+val = 0.1 + 0.1 + 0.1
+print(val == 0.3)
+print(val)
+#+end_src
+
+** Floor division =//=, modulus =%=, power =**=
+:PROPERTIES:
+:CUSTOM_ID: floor-division--modulus--power-
+:END:
+#+begin_src python
+7 // 5
+#+end_src
+
+#+begin_src python
+7 % 5
+#+end_src
+
+#+begin_src python
+2**3
+#+end_src
+
+** [[https://docs.python.org/3/library/decimal.html][=decimal.Decimal=]]
+:PROPERTIES:
+:CUSTOM_ID: decimaldecimal
+:END:
+#+begin_src python
+from decimal import Decimal
+#+end_src
+
+#+begin_src python
+from_float = Decimal(0.1)
+from_str = Decimal("0.1")
+print(f"from float: {from_float}\nfrom string: {from_str}")
+#+end_src
+
+#+begin_src python
+my_decimal = Decimal("0.1")
+sum_of_decimals = my_decimal + my_decimal + my_decimal
+print(sum_of_decimals == Decimal("0.3"))
+#+end_src
+
+** Operator precedence in calculations
+:PROPERTIES:
+:CUSTOM_ID: operator-precedence-in-calculations
+:END:
+Mathematical operator precedence applies. Use brackets if you want to
+change the execution order:
+
+#+begin_src python
+print(1 + 2**2 * 3 / 6)  # 1 + 4 * 3 / 6 == 1 + 12 / 6 == 1 + 2
+print((1 + 2**2) * 3 / 6)
+#+end_src

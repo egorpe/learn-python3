@@ -1,0 +1,363 @@
+#+TITLE: Idiomatic Misc1
+#+PROPERTY: header-args:python :session *python-idiomatic-misc1*
+* Idiomatic Python - miscellaneous part 1
+:PROPERTIES:
+:CUSTOM_ID: idiomatic-python---miscellaneous-part-1
+:END:
+** Comprehensions
+:PROPERTIES:
+:CUSTOM_ID: comprehensions
+:END:
+#+begin_src python
+original_data = (1, 2, 3, 4)
+#+end_src
+
+Don't do this.
+
+#+begin_src python
+# list
+square_roots_list = []
+for val in original_data:
+    square_root = val ** (1 / 2)
+    square_roots_list.append(square_root)
+print(square_roots_list)
+
+# set
+square_roots_set = set()
+for val in original_data:
+    square_root = val ** (1 / 2)
+    square_roots_set.add(square_root)
+print(square_roots_set)
+
+# dict
+square_roots_dict = {}
+for val in original_data:
+    square_root = val ** (1 / 2)
+    square_roots_dict[val] = square_root
+print(square_roots_dict)
+
+# dict with a condition
+integer_square_roots_dict = {}
+for val in original_data:
+    square_root = val ** (1 / 2)
+    if square_root.is_integer():
+        integer_square_roots_dict[val] = square_root
+print(integer_square_roots_dict)
+#+end_src
+
+Note: in case you're using 2.X version of Python for some reason, the
+result of =1/2= is =0= instead of =0.5=.
+
+*** Use comprehensions!
+:PROPERTIES:
+:CUSTOM_ID: use-comprehensions
+:END:
+#+begin_src python
+square_roots_list = [val ** (1 / 2) for val in original_data]
+print(square_roots_list)
+
+square_roots_set = {val ** (1 / 2) for val in original_data}
+print(square_roots_set)
+
+square_roots_dict = {val: val ** (1 / 2) for val in original_data}
+print(square_roots_dict)
+
+integer_square_roots_dict = {
+    val: val ** (1 / 2) for val in original_data if (val ** (1 / 2)).is_integer()
+}
+print(integer_square_roots_dict)
+#+end_src
+
+** Using =in= for checking presence of an element in a collection
+:PROPERTIES:
+:CUSTOM_ID: using-in-for-checking-presence-of-an-element-in-a-collection
+:END:
+#+begin_src python
+name = "John Doe"
+#+end_src
+
+Don't do it like this.
+
+#+begin_src python
+if name == "John" or name == "Doe" or name == "John Doe":
+    print("This seems to be our guy")
+#+end_src
+
+*** Do it like this!
+:PROPERTIES:
+:CUSTOM_ID: do-it-like-this
+:END:
+#+begin_src python
+if name in ("John", "Doe", "John Doe"):
+    print("This seems to be our guy")
+#+end_src
+
+** Chained comparisons
+:PROPERTIES:
+:CUSTOM_ID: chained-comparisons
+:END:
+#+begin_src python
+a, b, c, d = 1, 2, 3, 4
+#+end_src
+
+Don't do it like this.
+
+#+begin_src python
+if b > a and c > b and d > c:
+    print("from lowest to highest: a, b, c, d")
+#+end_src
+
+*** Do it like this!
+:PROPERTIES:
+:CUSTOM_ID: do-it-like-this
+:END:
+#+begin_src python
+if a < b < c < d:
+    print("from lowest to highest: a, b, c, d")
+#+end_src
+
+** Falsy/truthy values
+:PROPERTIES:
+:CUSTOM_ID: falsytruthy-values
+:END:
+#+begin_src python
+# These are falsy
+my_list = []
+my_dict = {}
+my_set = set()
+my_tuple = tuple()
+zero = 0
+false = False
+none = None
+my_str = ""
+
+# Basically the rest are truthy
+# for example:
+my_second_list = ["foo"]
+#+end_src
+
+Don't do it like this.
+
+#+begin_src python
+if len(my_list) == 0:
+    print("Empty list is so empty")
+
+if not len(my_dict):
+    print("Empty dict is also very empty")
+
+if not len(my_set) and not len(my_tuple):
+    print("Same goes for sets and tuples")
+
+if not bool(zero) and not bool(false) and not bool(none) and len(my_str) == 0:
+    print("These are also falsy")
+
+if len(my_second_list) > 0:
+    print("This should be true")
+#+end_src
+
+*** This is much better!
+:PROPERTIES:
+:CUSTOM_ID: this-is-much-better
+:END:
+#+begin_src python
+if not my_list:
+    print("Empty list is so empty")
+
+if not my_dict:
+    print("Empty dict is also very empty")
+
+if not my_set and not my_tuple:
+    print("Same goes for sets and tuples")
+
+if not zero and not false and not none and not my_str:
+    print("These are also falsy")
+
+if my_second_list:
+    print("This should be true")
+#+end_src
+
+** =any= & =all=
+:PROPERTIES:
+:CUSTOM_ID: any--all
+:END:
+#+begin_src python
+example_collection = ["a", True, "Python is cool", 123, 0]
+#+end_src
+
+Don't do it like this.
+
+#+begin_src python
+any_value_truthy = True
+for val in example_collection:
+    if val:
+        any_value_truthy = True
+        break
+
+all_values_truthy = True
+for val in example_collection:
+    if not val:
+        all_values_truthy = False
+        break
+
+print(f"any truthy: {any_value_truthy}, all truthy: {all_values_truthy}")
+#+end_src
+
+*** Do it like this!
+:PROPERTIES:
+:CUSTOM_ID: do-it-like-this
+:END:
+#+begin_src python
+any_value_truthy = any(example_collection)
+all_values_truthy = all(example_collection)
+print(f"any truthy: {any_value_truthy}, all truthy: {all_values_truthy}")
+#+end_src
+
+** Pythonic substitute for ternary operator
+:PROPERTIES:
+:CUSTOM_ID: pythonic-substitute-for-ternary-operator
+:END:
+Many other programming languages have a ternary operator: =?=. A common
+use case for the ternary operator is to assign a certain value to a
+variable based on some condition. In other words, it could be used like
+this:
+
+#+begin_example
+variable = some_condition ? some_value : some_other_value
+#+end_example
+
+Instead of doing this.
+
+#+begin_src python
+some_condition = True  # just a dummy condition
+
+if some_condition:
+    variable = "John"
+else:
+    variable = "Doe"
+print(variable)
+#+end_src
+
+*** You can do it like this!
+:PROPERTIES:
+:CUSTOM_ID: you-can-do-it-like-this
+:END:
+#+begin_src python
+variable = "John" if some_condition else "Doe"
+print(variable)
+#+end_src
+
+** Function keywords arguments
+:PROPERTIES:
+:CUSTOM_ID: function-keywords-arguments
+:END:
+For better readability and maintainability.
+
+#+begin_src python
+def show_person_details(name, is_gangster, is_hacker, age):
+    print(f"name: {name}, gangster: {is_gangster}, hacker: {is_hacker}, age: {age}")
+#+end_src
+
+This is not good. It's hard to tell what =True=, =False= and =83= refer
+here if you are not familiar with the signature of the
+=show_person_details= function.
+
+#+begin_src python
+show_person_details("John Doe", True, False, 83)
+#+end_src
+
+*** This is much better!
+:PROPERTIES:
+:CUSTOM_ID: this-is-much-better
+:END:
+#+begin_src python
+show_person_details("John Doe", is_gangster=True, is_hacker=False, age=83)
+#+end_src
+
+**** Extra: keyword only arguments after =*=
+:PROPERTIES:
+:CUSTOM_ID: extra-keyword-only-arguments-after-
+:END:
+This might be useful for example if the signature of the function is
+likely to change in the future. For example, if there's even a slight
+chance that one of the arguments may be dropped during the future
+development, consider using =*=.
+
+#+begin_src python
+def func_with_loads_of_args(arg1, *, arg2=None, arg3=None, arg4=None, arg5="boom"):
+    pass
+
+
+# This won't work because only keyword arguments allowed after *
+# func_with_loads_of_args('John Doe', 1, 2)
+
+# This is ok
+func_with_loads_of_args("John Doe", arg4="foo", arg5="bar", arg2="foo bar")
+#+end_src
+
+** Multiple assigment
+:PROPERTIES:
+:CUSTOM_ID: multiple-assigment
+:END:
+Let's say we want to swap the values of two variables.
+
+Don't do it like this.
+
+#+begin_src python
+# original values
+a = 1
+b = 2
+
+# swap
+tmp = a
+a = b
+b = tmp
+print(a, b)
+#+end_src
+
+*** Do it like this!
+:PROPERTIES:
+:CUSTOM_ID: do-it-like-this
+:END:
+#+begin_src python
+# original values
+a = 1
+b = 2
+
+# swap
+a, b = b, a
+print(a, b)
+#+end_src
+
+** (Un)packing
+:PROPERTIES:
+:CUSTOM_ID: unpacking
+:END:
+#+begin_src python
+my_list = [1, 2, 3, 4, 5, 6]
+#+end_src
+
+Don't do something like this.
+
+#+begin_src python
+first = my_list[0]
+last = my_list[-1]
+middle = my_list[1:-1]
+print(first, middle, last)
+
+packed = [first] + middle + [last]
+assert packed == my_list
+#+end_src
+
+*** This is the Pythonic way!
+:PROPERTIES:
+:CUSTOM_ID: this-is-the-pythonic-way
+:END:
+#+begin_src python
+# unpacking
+first, *middle, last = my_list
+print(first, middle, last)
+
+# packing
+packed = [first, *middle, last]
+assert packed == my_list
+#+end_src

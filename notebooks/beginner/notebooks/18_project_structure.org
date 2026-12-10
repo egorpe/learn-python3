@@ -1,0 +1,95 @@
+#+TITLE: Project Structure
+#+PROPERTY: header-args:python :session *python-project-structure*
+* Project structure
+:PROPERTIES:
+:CUSTOM_ID: project-structure
+:END:
+** Python script
+:PROPERTIES:
+:CUSTOM_ID: python-script
+:END:
+Python is a great language for building small helper tools for various
+different kinds of tasks. Such small tools can be often expressed as a
+single file Python script.
+
+Here is an example structure for a Python script (aka executable Python
+module).
+
+#+begin_src python
+# the content of my_script.py
+
+# imports
+import logging
+
+# constants
+LOGGER = logging.getLogger()
+
+
+def magical_function():
+    LOGGER.warning("We are about to do some magical stuff")
+
+
+def main():
+    # The actual logic of the script
+    magical_function()
+
+
+if __name__ == "__main__":
+    main()
+#+end_src
+
+** Python package
+:PROPERTIES:
+:CUSTOM_ID: python-package
+:END:
+An example structure for a python project:
+
+#+begin_example
+my_project/
+    README.md
+    requirements.txt
+    setup.py
+    
+    src/
+        my_project/
+            __init__.py
+            my_module.py
+            other_module.py
+            
+            my_pkg1/
+                __init__.py
+                my_third_module.py
+                
+    tests/
+        conftest.py
+        test_module.py
+        test_other_module.py
+        
+        my_pkg1/
+            test_my_third_module.py
+#+end_example
+
+- [[https://pip.pypa.io/en/latest/user_guide/#requirements-files][requirements.txt]]
+  lists the Python packages from which my_project depends on.
+  - these can be installed by running =pip install -r requirements=
+- [[https://packaging.python.org/tutorials/distributing-packages/#setup-py][setup.py]]
+  is a file in which you include relevant information about your project
+  and the file is also used for packaging your project. Here's a minimal
+  example of a setup.py:
+
+#+begin_src python
+'''Minimal setup.py file'''
+
+from setuptools import setup, find_packages
+
+setup(
+    name='my_project',
+    version='0.1',
+    packages=find_packages(where="src"),
+    package_dir={"": "src"})
+#+end_src
+
+- Once you have the setup.py file in place, you can install your project
+  in editable mode by running =pip install -e .= in the root directory
+  of your project. In editable mode the installed version is updated
+  when you make changes to the source code files.

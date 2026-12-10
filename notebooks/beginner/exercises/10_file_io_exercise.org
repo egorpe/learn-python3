@@ -1,0 +1,59 @@
+#+TITLE: File Io Exercise
+#+PROPERTY: header-args:python :session *python-file-io-exercise*
+#+begin_src python
+# EXECUTE THIS ONE FIRST!
+
+from pathlib import Path
+
+# Constants for the exercises:
+WORKING_DIR = Path.cwd()
+DATA_DIR = WORKING_DIR.parent / "data"
+#+end_src
+
+* 1. Sum numbers listed in a file
+:PROPERTIES:
+:CUSTOM_ID: 1-sum-numbers-listed-in-a-file
+:END:
+Fill ____ pieces of the code below. =sum_numbers_in_file= function takes
+a input file path as argument, reads the numbers listed in the input
+file and returns the sum of those numbers. You can assume that each line
+contains exactly one numeric value.
+
+#+begin_src python
+def sum_numbers_in_file(input_file):
+    total = 0
+    with ____(input_file) as ____:
+        for line in ____:
+            ____ = line.strip()  # Remove potential white space
+            total += float(____)
+    return _____
+#+end_src
+
+#+begin_src python
+in_file = DATA_DIR / "numbers.txt"
+assert sum_numbers_in_file(in_file) == 189.5
+#+end_src
+
+* 2. Reading first word from each line of a file
+:PROPERTIES:
+:CUSTOM_ID: 2-reading-first-word-from-each-line-of-a-file
+:END:
+Implement =find_first_words= function which takes an input file path as
+argument. The function should find the first word of each line in the
+file and return these words as a list. If a line is empty, the returned
+list should contain an empty string for that line.
+
+#+begin_src python
+# Your implementation here
+#+end_src
+
+#+begin_src python
+in_file1 = DATA_DIR / "simple_file.txt"
+in_file2 = DATA_DIR / "simple_file_with_empty_lines.txt"
+
+expected_file_1 = ["First", "Second", "Third", "And"]
+assert find_first_words(in_file1) == expected_file_1
+
+expected_file_2 = ["The", "", "First", "nonsense", "", "Then"]
+assert find_first_words(in_file2) == expected_file_2
+#+end_src

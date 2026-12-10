@@ -1,0 +1,66 @@
+#+TITLE: Lists Exercise
+#+PROPERTY: header-args:python :session *python-lists-exercise*
+* 1. Fill the missing pieces
+:PROPERTIES:
+:CUSTOM_ID: 1-fill-the-missing-pieces
+:END:
+Fill the =____= parts of the code below.
+
+#+begin_src python
+# Let's create an empty list
+my_list = ____
+
+# Let's add some values
+my_list.____("Python")
+my_list.____("is ok")
+my_list.____("sometimes")
+
+# Let's remove 'sometimes'
+my_list.____("sometimes")
+
+# Let's change the second item
+my_list[____] = "is neat"
+#+end_src
+
+#+begin_src python
+# Let's verify that it's correct
+assert my_list == ["Python", "is neat"]
+#+end_src
+
+* 2. Create a new list without modifiying the original one
+:PROPERTIES:
+:CUSTOM_ID: 2-create-a-new-list-without-modifiying-the-original-one
+:END:
+#+begin_src python
+original = ["I", "am", "learning", "hacking", "in"]
+#+end_src
+
+#+begin_src python
+# Your implementation here
+modified = 
+#+end_src
+
+#+begin_src python
+assert original == ["I", "am", "learning", "hacking", "in"]
+assert modified == ["I", "am", "learning", "lists", "in", "Python"]
+#+end_src
+
+* 3. Create a merged sorted list
+:PROPERTIES:
+:CUSTOM_ID: 3-create-a-merged-sorted-list
+:END:
+#+begin_src python
+list1 = [6, 12, 5]
+list2 = [6.2, 0, 14, 1]
+list3 = [0.9]
+#+end_src
+
+#+begin_src python
+# Your implementation here
+my_list = 
+#+end_src
+
+#+begin_src python
+print(my_list)
+assert my_list == [14, 12, 6.2, 6, 5, 1, 0.9, 0]
+#+end_src

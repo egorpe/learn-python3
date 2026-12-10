@@ -1,0 +1,100 @@
+#+TITLE: Classes Exercise
+#+PROPERTY: header-args:python :session *python-classes-exercise*
+* 1. Fill the missing pieces of the =Calculator= class
+:PROPERTIES:
+:CUSTOM_ID: 1-fill-the-missing-pieces-of-the-calculator-class
+:END:
+Fill =____= pieces of the =Calculator= implemention in order to pass the
+assertions.
+
+#+begin_src python
+class Calculator:
+    def __init__(self, var1, ____):
+        self.____ = var1
+        self.____ = _____
+
+    def calculate_power(self):
+        return self.____**____.____
+
+    def calculate_sum(____, var3):
+        return ____.____ + ____.____ + var3
+#+end_src
+
+#+begin_src python
+calc = Calculator(2, 3)
+assert calc.calculate_power() == 8
+assert calc.calculate_sum(4) == 9
+#+end_src
+
+* 2. Finalize =StringManipulator= class
+:PROPERTIES:
+:CUSTOM_ID: 2-finalize-stringmanipulator-class
+:END:
+Fill =____= pieces and create implementation for =stripped_title()=.
+
+#+begin_src python
+class StringManipulator:
+    """____"""
+    
+    category = ____
+    
+    def __init__(self, original):
+        self.string = ____
+        
+    def reverse_words(self):
+        words = self.string.____
+        self.string = ' '.join(reversed(____))
+        
+    def make_title(self):
+        # Create implementation for this
+        
+    def get_manipulated(____):
+        return self._____
+#+end_src
+
+#+begin_src python
+assert StringManipulator.__doc__ == "Docstring of StringManipulator"
+assert StringManipulator.category == "Manipulator"
+
+str_manip = StringManipulator("cOOL pyThON")
+
+str_manip.reverse_words()
+assert str_manip.get_manipulated() == "pyThON cOOL"
+
+str_manip.make_title()
+assert str_manip.get_manipulated() == "Python Cool"
+#+end_src
+
+* 3. Create =Dog= class
+:PROPERTIES:
+:CUSTOM_ID: 3-create-dog-class
+:END:
+Create =Dog= class which has the following specification:
+
+- Dogs consume their energy by barking and gain energy by sleeping
+- A fresh =Dog= instance has 10 units of energy
+- =Dog= has a method =sleep= which gives 2 units of energy
+- =Dog= has a method =bark= which consumes 1 unit of energy
+- =Dog= has a method =get_energy= which returns the amount of energy
+  left
+
+#+begin_src python
+class Dog:
+    # Your implementation here
+#+end_src
+
+#+begin_src python
+doge = Dog()
+assert doge.get_energy() == 10
+
+doge.bark()
+doge.bark()
+doge.bark()
+assert doge.get_energy() == 7
+
+doge.sleep()
+assert doge.get_energy() == 9
+
+another_doge = Dog()
+assert another_doge.get_energy() == 10
+#+end_src

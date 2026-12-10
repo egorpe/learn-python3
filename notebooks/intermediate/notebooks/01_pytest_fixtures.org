@@ -1,0 +1,244 @@
+#+TITLE: Pytest Fixtures
+#+PROPERTY: header-args:python :session *python-pytest-fixtures*
+* Efficient use of =pytest= fixtures
+:PROPERTIES:
+:CUSTOM_ID: efficient-use-of-pytest-fixtures
+:END:
+Required boilerplate for using =pytest= inside notebooks.
+
+#+begin_src python
+# Let's make sure pytest and ipytest packages are installed
+# ipytest is required for running pytest inside Jupyter notebooks
+import sys
+
+!{sys.executable} -m pip install pytest
+!{sys.executable} -m pip install ipytest
+
+# These are needed for running pytest inside Jupyter notebooks
+import ipytest
+
+ipytest.autoconfig()
+
+import pytest
+#+end_src
+
+** Parametrizing fixtures
+:PROPERTIES:
+:CUSTOM_ID: parametrizing-fixtures
+:END:
+Similarly as you can parametrize test functions with
+=pytest.mark.parametrize=, you can parametrize fixtures:
+
+#+begin_src python
+PATHS = ["/foo/bar.txt", "/bar/baz.txt"]
+
+
+@pytest.fixture(params=PATHS)
+def executable(request):
+    return request.param
+#+end_src
+
+#+begin_src python
+%%ipytest -s
+
+def test_something_with_executable(executable):
+    print(executable)
+#+end_src
+
+** [[https://docs.pytest.org/en/latest/fixture.html#usefixtures][=pytest.mark.usefixtures=]]
+:PROPERTIES:
+:CUSTOM_ID: pytestmarkusefixtures
+:END:
+[[https://docs.pytest.org/en/latest/fixture.html#usefixtures][=pytest.mark.usefixtures=]]
+is useful especially when you want to use some fixture in a set of tests
+but you don't need the return value of the fixture.
+
+#+begin_src python
+%%ipytest -s
+
+
+@pytest.fixture
+def my_fixture():
+    print("\nmy_fixture is used")
+  
+
+@pytest.fixture
+def other_fixture():
+    return "FOO"
+
+
+@pytest.mark.usefixtures('my_fixture')
+class TestMyStuff:
+    def test_somestuff(self):
+        pass
+    
+    def test_some_other_stuff(self, other_fixture):
+        print(f'here we use also other_fixture which returns: {other_fixture}')
+#+end_src
+
+** =pytest= [[https://docs.pytest.org/en/latest/builtin.html#pytest-api-and-builtin-fixtures][built-in fixtures]]
+:PROPERTIES:
+:CUSTOM_ID: pytest-built-in-fixtures
+:END:
+Here are a couple of examples of the useful built-in fixtures, you can
+view all available fixtures by running =pytest --fixtures=.
+
+*** [[https://docs.pytest.org/en/latest/reference.html#_pytest.monkeypatch.MonkeyPatch][=monkeypatch=]]
+:PROPERTIES:
+:CUSTOM_ID: monkeypatch
+:END:
+Built-in
+[[https://docs.pytest.org/en/latest/reference.html#_pytest.monkeypatch.MonkeyPatch][=monkeypatch=]]
+fixture lets you e.g. set environment variables and set/delete
+attributes of objects. The use cases are similar as with
+patching/mocking with =unittest.mock.patch=/=unittest.mock.MagicMock=
+which are part of the Python Standard Library.
+
+*Monkeypatching environment variables:*
+
+#+begin_src python
+import os
+
+
+def get_env_var_or_none(var_name):
+    return os.environ.get(var_name, None)
+#+end_src
+
+#+begin_src python
+%%ipytest -s
+
+def test_get_env_var_or_none_with_valid_env_var(monkeypatch):
+    monkeypatch.setenv('MY_ENV_VAR', 'secret')
+    res = get_env_var_or_none('MY_ENV_VAR')
+    assert res == 'secret'
+    
+def test_get_env_var_or_none_with_missing_env_var():
+    res = get_env_var_or_none('NOT_EXISTING')
+    assert res is None
+#+end_src
+
+*Monkeypatching attributes:*
+
+#+begin_src python
+class SomeClass:
+    some_value = "some value"
+
+    @staticmethod
+    def tell_the_truth():
+        print("This is the original truth")
+#+end_src
+
+#+begin_src python
+def fake_truth():
+    print("This is modified truth")
+
+
+@pytest.fixture
+def fake_some_class(monkeypatch):
+    monkeypatch.setattr("__main__.SomeClass.some_value", "fake value")
+    monkeypatch.setattr("__main__.SomeClass.tell_the_truth", fake_truth)
+#+end_src
+
+#+begin_src python
+%%ipytest -s
+
+def test_some_class(fake_some_class):
+    print(SomeClass.some_value)
+    SomeClass.tell_the_truth()
+#+end_src
+
+*** [[https://docs.pytest.org/en/latest/tmpdir.html#the-tmpdir-fixture][=tmpdir=]]
+:PROPERTIES:
+:CUSTOM_ID: tmpdir
+:END:
+[[https://docs.pytest.org/en/latest/tmpdir.html#the-tmpdir-fixture][=tmpdir=]]
+fixture provides functionality for creating temporary files and
+directories.
+
+#+begin_src python
+def word_count_of_txt_file(file_path):
+    with open(file_path) as f:
+        content = f.read()
+        return len(content.split())
+#+end_src
+
+#+begin_src python
+%%ipytest -s
+
+def test_word_count(tmpdir):
+    test_file = tmpdir.join('test.txt')
+    test_file.write('This is example content of seven words')
+    res = word_count_of_txt_file(str(test_file)) # str returns the path
+    assert res == 7
+#+end_src
+
+** Fixture scope
+:PROPERTIES:
+:CUSTOM_ID: fixture-scope
+:END:
+#+begin_src python
+@pytest.fixture(scope="function")
+def func_fixture():
+    print("\nfunc")
+
+
+@pytest.fixture(scope="module")
+def module_fixture():
+    print("\nmodule")
+
+
+@pytest.fixture(scope="session")
+def session_fixture():
+    print("\nsession")
+#+end_src
+
+#+begin_src python
+%%ipytest -s
+
+def test_something(func_fixture, module_fixture, session_fixture):
+    pass
+
+def test_something_else(func_fixture, module_fixture, session_fixture):
+    pass
+#+end_src
+
+** Setup-teardown behaviour
+:PROPERTIES:
+:CUSTOM_ID: setup-teardown-behaviour
+:END:
+#+begin_src python
+@pytest.fixture
+def some_fixture():
+    print("some_fixture is run now")
+    yield "some magical value"
+    print("\nthis will be run after test execution, you can do e.g. some clean up here")
+#+end_src
+
+#+begin_src python
+%%ipytest -s
+
+def test_something(some_fixture):
+    print('running test_something')
+    assert some_fixture == 'some magical value'
+    print('test ends here')
+#+end_src
+
+** Using fixtures automatically
+:PROPERTIES:
+:CUSTOM_ID: using-fixtures-automatically
+:END:
+#+begin_src python
+@pytest.fixture(autouse=True)
+def my_fixture():
+    print("\nusing my_fixture")
+#+end_src
+
+#+begin_src python
+%%ipytest -s
+
+def test_1():
+    pass
+    
+def test_2():
+    pass
+#+end_src

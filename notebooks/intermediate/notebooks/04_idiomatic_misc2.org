@@ -1,0 +1,340 @@
+#+TITLE: Idiomatic Misc2
+#+PROPERTY: header-args:python :session *python-idiomatic-misc2*
+* Idiomatic Python - miscellaneous part 2
+:PROPERTIES:
+:CUSTOM_ID: idiomatic-python---miscellaneous-part-2
+:END:
+** String concatenation
+:PROPERTIES:
+:CUSTOM_ID: string-concatenation
+:END:
+#+begin_src python
+names = ("John", "Lisa", "Terminator", "Python")
+#+end_src
+
+Don't do this.
+
+#+begin_src python
+semicolon_separated = names[0]
+for name in names[1:]:
+    semicolon_separated += ";" + name
+print(semicolon_separated)
+#+end_src
+
+*** Use =join= instead!
+:PROPERTIES:
+:CUSTOM_ID: use-join-instead
+:END:
+#+begin_src python
+semicolon_separated = ";".join(names)
+print(semicolon_separated)
+#+end_src
+
+** =or= in assignments
+:PROPERTIES:
+:CUSTOM_ID: or-in-assignments
+:END:
+The return value of =a or b=:
+
+- =a= if =a= is truthy
+- =b= otherwise
+
+You can take advantage of this e.g. while writing variable assignments.
+
+#+begin_src python
+a = 0
+b = None
+c = "John Doe"
+#+end_src
+
+Instead of doing something like this:
+
+#+begin_src python
+my_variable = "default value"
+if a:
+    my_variable = a
+elif b:
+    my_variable = b
+elif c:
+    my_variable = c
+print(my_variable)
+#+end_src
+
+*** Prefer doing this:
+:PROPERTIES:
+:CUSTOM_ID: prefer-doing-this
+:END:
+#+begin_src python
+my_variable = a or b or c or "default value"
+print(my_variable)
+#+end_src
+
+** =try= - =except= - =else=
+:PROPERTIES:
+:CUSTOM_ID: try---except---else
+:END:
+Don't use the following technique for checking if there was exceptions
+during execution of some block of code.
+
+#+begin_src python
+exception_occured = False
+try:
+    # here would be the logic of your master piece
+
+    bad_calculation = 1 / 0
+
+except ValueError as e:
+    print(f"Oh boi, some value error: {e}")
+    exception_occured = True
+except Exception as e:
+    print(f"Oh boi, something bad happened: {e}")
+    exception_occured = True
+
+if not exception_occured:
+    print("All went well!")
+#+end_src
+
+*** Use this instead!
+:PROPERTIES:
+:CUSTOM_ID: use-this-instead
+:END:
+#+begin_src python
+try:
+    # here would be the logic of your master piece
+
+    bad_calculation = 1 / 0
+
+except ValueError as e:
+    print(f"Oh boi, some keyerror: {e}")
+except Exception as e:
+    print(f"Oh boi, something bad happened: {e}")
+else:
+    print("All went well!")
+#+end_src
+
+** =try= - =finally=
+:PROPERTIES:
+:CUSTOM_ID: try---finally
+:END:
+For scenarios where you want to do something always, even when there are
+exceptions.
+
+Don't do it like this
+
+#+begin_src python
+def magical_calculation():
+    try:
+        # here would be the logic of your master piece
+        result = 1 / 0
+    except ZeroDivisionError:
+        print("This could be something important that should be done every time")
+        return 0
+    except Exception:
+        print("This could be something important that should be done every time")
+        return None
+
+    print("This could be something important that should be done every time")
+    return result
+
+
+print(f"return value: {magical_calculation()}")
+#+end_src
+
+*** This is better fit for the purpose!
+:PROPERTIES:
+:CUSTOM_ID: this-is-better-fit-for-the-purpose
+:END:
+#+begin_src python
+def magical_calculation():
+    try:
+        # here would be the logic of your master piece
+        result = 1 / 0
+    except ZeroDivisionError:
+        return 0
+    except Exception:
+        return None
+    finally:
+        print("This could be something important that should be done every time")
+    return result
+
+
+print(f"return value: {magical_calculation()}")
+#+end_src
+
+*Note*: You can also have =try=-=except=-=else=-=finally= structure. In
+cases where exception is not raised inside =try=, =else= will be
+executed before =finally=. If there is an expection, =else= block is not
+executed.
+
+** Use context managers when possible
+:PROPERTIES:
+:CUSTOM_ID: use-context-managers-when-possible
+:END:
+One use case example is file I/O.
+
+Don't play with files like this.
+
+#+begin_src python
+try:
+    some_file = open("tmp.txt", "w")
+    print(f"the file is now open: {not some_file.closed}")
+
+    # here would be some logic
+
+finally:
+    some_file.close()
+    print(f"now it's closed: {some_file.closed}")
+#+end_src
+
+*** Use context manager instead!
+:PROPERTIES:
+:CUSTOM_ID: use-context-manager-instead
+:END:
+#+begin_src python
+with open("tmp.txt", "w") as some_file:
+    print(f"the file is now open: {not some_file.closed}")
+
+    # here would be some logic
+
+print(f"now it's closed: {some_file.closed}")
+#+end_src
+
+*** It's also easy to implement one yourself.
+:PROPERTIES:
+:CUSTOM_ID: its-also-easy-to-implement-one-yourself
+:END:
+#+begin_src python
+from contextlib import contextmanager
+
+
+@contextmanager
+def my_context():
+    print("Entering to my context")
+    yield
+    print("Exiting my context")
+
+
+def do_stuff():
+    with my_context():
+        print("Doing stuff")
+
+    print("Doing some stuff outside my context")
+
+
+do_stuff()
+#+end_src
+
+** =min()= & =max()=
+:PROPERTIES:
+:CUSTOM_ID: min--max
+:END:
+#+begin_src python
+secret_data = (1, 2, 5, 99, 8, -9)
+#+end_src
+
+No need to bake it yourself.
+
+#+begin_src python
+max_value = 0
+for val in secret_data:
+    if val > max_value:
+        max_value = val
+print(max_value)
+#+end_src
+
+*** Use builtin functionality instead!
+:PROPERTIES:
+:CUSTOM_ID: use-builtin-functionality-instead
+:END:
+#+begin_src python
+max_value = max(secret_data)
+print(max_value)
+#+end_src
+
+** =contextlib.suppress= - ignoring exceptions
+:PROPERTIES:
+:CUSTOM_ID: contextlibsuppress---ignoring-exceptions
+:END:
+If there's a potential exception that is ok, don't handle it like this.
+
+#+begin_src python
+value = 0
+try:
+    value = 1 / 0  # just for demonstrating purposes
+except ZeroDivisionError:
+    pass
+
+print(value)
+#+end_src
+
+*** Do it like this instead!
+:PROPERTIES:
+:CUSTOM_ID: do-it-like-this-instead
+:END:
+#+begin_src python
+from contextlib import suppress
+
+value = 0
+with suppress(ZeroDivisionError):
+    value = 1 / 0  # just for demonstrating purposes
+
+print(value)
+#+end_src
+
+** Properties instead of getter/setter methods
+:PROPERTIES:
+:CUSTOM_ID: properties-instead-of-gettersetter-methods
+:END:
+Instead of doing something like this.
+
+#+begin_src python
+class Person:
+    def __init__(self, first_name, last_name):
+        self.first_name = first_name
+        self.last_name = last_name
+
+    def get_full_name(self):
+        return f"{self.first_name} {self.last_name}"
+
+    def set_full_name(self, full_name):
+        parts = full_name.split()
+        if len(parts) != 2:
+            raise ValueError("Sorry, too difficult name")
+
+        self.first_name, self.last_name = parts
+
+
+p = Person("John", "Doe")
+print(p.get_full_name())
+p.set_full_name("Lisa Doe")
+print(p.get_full_name())
+#+end_src
+
+*** Prefer properties!
+:PROPERTIES:
+:CUSTOM_ID: prefer-properties
+:END:
+#+begin_src python
+class Person:
+    def __init__(self, first_name, last_name):
+        self.first_name = first_name
+        self.last_name = last_name
+
+    @property
+    def full_name(self):
+        return f"{self.first_name} {self.last_name}"
+
+    @full_name.setter
+    def full_name(self, name):
+        parts = name.split()
+        if len(parts) != 2:
+            raise ValueError("Sorry, too difficult name")
+
+        self.first_name, self.last_name = parts
+
+
+p = Person("John", "Doe")
+print(p.full_name)
+p.full_name = "Lisa Doe"
+print(p.full_name)
+#+end_src
