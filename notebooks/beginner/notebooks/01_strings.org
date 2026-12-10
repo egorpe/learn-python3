@@ -12,17 +12,29 @@
 my_string = "Python is my favorite programming language!"
 #+end_src
 
+#+RESULTS:
+: None
+
 #+begin_src python
 my_string
 #+end_src
+
+#+RESULTS:
+: Python is my favorite programming language!
 
 #+begin_src python
 type(my_string)
 #+end_src
 
+#+RESULTS:
+: <class 'str'>
+
 #+begin_src python
 len(my_string)
 #+end_src
+
+#+RESULTS:
+: 43
 
 *** Respecting [[https://www.python.org/dev/peps/pep-0008/#maximum-line-length][PEP8]] with long strings
 :PROPERTIES:
@@ -38,35 +50,59 @@ long_story = (
 long_story
 #+end_src
 
+#+RESULTS:
+: Lorem ipsum dolor sit amet, consectetur adipiscing elit.Pellentesque eget tincidunt felis. Ut ac vestibulum est.In sed ipsum sit amet sapien scelerisque bibendum. Sed sagittis purus eu diam fermentum pellentesque.
+
 ** =str.replace()=
 :PROPERTIES:
 :CUSTOM_ID: strreplace
 :END:
 If you don't know how it works, you can always check the =help=:
 
-#+begin_src python
+#+begin_src python :results output
 help(str.replace)
 #+end_src
 
+#+RESULTS:
+#+begin_example
+Help on method_descriptor:
+
+replace(self, old, new, /, count=-1) unbound builtins.str method
+    Return a copy with all occurrences of substring old replaced by new.
+
+      count
+        Maximum number of occurrences to replace.
+        -1 (the default value) means replace all occurrences.
+
+    If the optional argument count is given, only the first count occurrences are
+    replaced.
+#+end_example
+
 This will not modify =my_string= because replace is not done in-place.
 
-#+begin_src python
+#+begin_src python :results output
 my_string.replace("a", "?")
 print(my_string)
 #+end_src
 
+#+RESULTS:
+: Python is my favorite programming language!
+
 You have to store the return value of =replace= instead.
 
-#+begin_src python
+#+begin_src python :results output
 my_modified_string = my_string.replace("is", "will be")
 print(my_modified_string)
 #+end_src
+
+#+RESULTS:
+: Python will be my favorite programming language!
 
 ** f-strings
 :PROPERTIES:
 :CUSTOM_ID: f-strings
 :END:
-#+begin_src python
+#+begin_src python :results output
 first_name = "John"
 last_name = "Doe"
 age = 88
@@ -74,9 +110,16 @@ print(f"My name is {first_name} {last_name}, you can call me {first_name}.")
 print(f"I'm {age} years old.")
 #+end_src
 
-#+begin_src python
+#+RESULTS:
+: My name is John Doe, you can call me John.
+: I'm 88 years old.
+
+#+begin_src python :results output
 print(f"Use '=' to also print the variable name like this: {age=}")
 #+end_src
+
+#+RESULTS:
+: Use '=' to also print the variable name like this: age=88
 
 ** =str.join()=
 :PROPERTIES:
@@ -89,15 +132,19 @@ requests = "requests"
 cool_python_libs = ", ".join([pandas, numpy, requests])
 #+end_src
 
-#+begin_src python
+#+RESULTS:
+: None
+
+#+begin_src python :results output
 print(f"Some cool python libraries: {cool_python_libs}")
 #+end_src
 
-Alternative (not as
-[[http://docs.python-guide.org/en/latest/writing/style/#idioms][Pythonic]]
-and [[https://waymoot.org/home/python_string/][slower]]):
+#+RESULTS:
+: Some cool python libraries: pandas, numpy, requests
 
-#+begin_src python
+Alternative (not as [[http://docs.python-guide.org/en/latest/writing/style/#idioms][Pythonic]] and [[https://waymoot.org/home/python_string/][slower]]):
+
+#+begin_src python :results output
 cool_python_libs = pandas + ", " + numpy + ", " + requests
 print(f"Some cool python libraries: {cool_python_libs}")
 
@@ -107,6 +154,10 @@ cool_python_libs += ", " + requests
 print(f"Some cool python libraries: {cool_python_libs}")
 #+end_src
 
+#+RESULTS:
+: Some cool python libraries: pandas, numpy, requests
+: Some cool python libraries: pandas, numpy, requests
+
 ** =str.upper(), str.lower(), str.title()=
 :PROPERTIES:
 :CUSTOM_ID: strupper-strlower-strtitle
@@ -115,23 +166,35 @@ print(f"Some cool python libraries: {cool_python_libs}")
 mixed_case = "PyTHoN hackER"
 #+end_src
 
+#+RESULTS:
+: None
+
 #+begin_src python
 mixed_case.upper()
 #+end_src
+
+#+RESULTS:
+: PYTHON HACKER
 
 #+begin_src python
 mixed_case.lower()
 #+end_src
 
+#+RESULTS:
+: python hacker
+
 #+begin_src python
 mixed_case.title()
 #+end_src
+
+#+RESULTS:
+: Python Hacker
 
 ** =str.strip()=
 :PROPERTIES:
 :CUSTOM_ID: strstrip
 :END:
-#+begin_src python
+#+begin_src python :results output
 ugly_formatted = " \n \t Some story to tell "
 stripped = ugly_formatted.strip()
 
@@ -139,53 +202,80 @@ print(f"ugly: {ugly_formatted}")
 print(f"stripped: {stripped}")
 #+end_src
 
+#+RESULTS:
+: ugly:
+:  	 Some story to tell
+: stripped: Some story to tell
+
 ** =str.split()=
 :PROPERTIES:
 :CUSTOM_ID: strsplit
 :END:
-#+begin_src python
+#+begin_src python :results output
 sentence = "three different words"
 words = sentence.split()
 print(words)
 #+end_src
 
+#+RESULTS:
+: ['three', 'different', 'words']
+
 #+begin_src python
 type(words)
 #+end_src
 
-#+begin_src python
+#+RESULTS:
+: <class 'list'>
+
+#+begin_src python :results output
 secret_binary_data = "01001,101101,11100000"
 binaries = secret_binary_data.split(",")
 print(binaries)
 #+end_src
 
+#+RESULTS:
+: ['01001', '101101', '11100000']
+
 ** Calling multiple methods in a row
 :PROPERTIES:
 :CUSTOM_ID: calling-multiple-methods-in-a-row
 :END:
-#+begin_src python
+#+begin_src python :results output
 ugly_mixed_case = "   ThIS LooKs BAd "
-pretty = ugly_mixed_case.strip().lower().replace("bad", "good")
+pretty = ugly_mixed_case.strip().lower().replace("bad", "good").title()
 print(pretty)
 #+end_src
+
+#+RESULTS:
+: This Looks Good
 
 Note that execution order is from left to right. Thus, this won't work:
 
-#+begin_src python
-pretty = ugly_mixed_case.replace("bad", "good").strip().lower()
+#+begin_src python :results output
+pretty = ugly_mixed_case.replace("bad", "good").strip().lower().title()
 print(pretty)
 #+end_src
+
+#+RESULTS:
+: This Looks Bad
 
 ** [[http://python-reference.readthedocs.io/en/latest/docs/str/escapes.html#escape-characters][Escape characters]]
 :PROPERTIES:
 :CUSTOM_ID: escape-characters
 :END:
-#+begin_src python
+#+begin_src python :results output
 two_lines = "First line\nSecond line"
 print(two_lines)
 #+end_src
 
-#+begin_src python
+#+RESULTS:
+: First line
+: Second line
+
+#+begin_src python :results output
 indented = "\tThis will be indented"
 print(indented)
 #+end_src
+
+#+RESULTS:
+: 	This will be indented
