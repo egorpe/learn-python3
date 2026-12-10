@@ -1,5 +1,5 @@
 #+TITLE: Idiomatic Loops
-#+PROPERTY: header-args:python :session *python-idiomatic-loops*
+#+PROPERTY: header-args:python :session *python-idiomatic-loops* :results output :notebook yes
 #+STARTUP: overview
 #+OPTIONS: toc:2 num:nil
 #+TODO: TODO(t) DOING(i) | DONE(d) SKIPPED(s)

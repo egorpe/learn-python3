@@ -1,5 +1,5 @@
 #+TITLE: Numbers
-#+PROPERTY: header-args:python :session *python-numbers*
+#+PROPERTY: header-args:python :session *python-numbers* :results output :notebook yes
 #+STARTUP: overview
 #+OPTIONS: toc:2 num:nil
 #+TODO: TODO(t) DOING(i) | DONE(d) SKIPPED(s)

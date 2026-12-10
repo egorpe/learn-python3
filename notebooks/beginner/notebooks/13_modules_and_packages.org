@@ -1,5 +1,5 @@
 #+TITLE: Modules And Packages
-#+PROPERTY: header-args:python :session *python-modules-and-packages*
+#+PROPERTY: header-args:python :session *python-modules-and-packages* :results output :notebook yes
 #+STARTUP: overview
 #+OPTIONS: toc:2 num:nil
 #+TODO: TODO(t) DOING(i) | DONE(d) SKIPPED(s)
@@ -11,11 +11,13 @@
 
 #+begin_quote
 Module is a Python source code file, i.e. a file with .py extension.
+
 #+end_quote
 
 #+begin_quote
 Package is a directory which contains =__init__.py= file and can contain
 python modules and other packages.
+
 #+end_quote
 
 ** Why to organize your code into modules and packages

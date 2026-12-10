@@ -1,5 +1,5 @@
 #+TITLE: Testing2 Exercise
-#+PROPERTY: header-args:python :session *python-testing2-exercise*
+#+PROPERTY: header-args:python :session *python-testing2-exercise* :results output :notebook yes
 #+STARTUP: overview
 #+OPTIONS: toc:2 num:nil
 #+TODO: TODO(t) DOING(i) | DONE(d) SKIPPED(s)

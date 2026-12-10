@@ -1,5 +1,5 @@
 #+TITLE: Idiomatic Misc2
-#+PROPERTY: header-args:python :session *python-idiomatic-misc2*
+#+PROPERTY: header-args:python :session *python-idiomatic-misc2* :results output :notebook yes
 #+STARTUP: overview
 #+OPTIONS: toc:2 num:nil
 #+TODO: TODO(t) DOING(i) | DONE(d) SKIPPED(s)

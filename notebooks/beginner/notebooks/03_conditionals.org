@@ -1,5 +1,5 @@
 #+TITLE: Conditionals
-#+PROPERTY: header-args:python :session *python-conditionals*
+#+PROPERTY: header-args:python :session *python-conditionals* :results output :notebook yes
 #+STARTUP: overview
 #+OPTIONS: toc:2 num:nil
 #+TODO: TODO(t) DOING(i) | DONE(d) SKIPPED(s)
@@ -26,7 +26,7 @@ print(f"empty list: {bool([])}, list with values: {bool(['woop'])}")
 print(f"empty dict: {bool({})}, dict with values: {bool({'Python': 'cool'})}")
 #+end_src
 
-*** ~==, !=, >, <, >=, <=~
+*** ===, !=, >, <, >=, <==
 :PROPERTIES:
 :CUSTOM_ID: -----
 :END:
@@ -154,4 +154,5 @@ print(greeting)
 #+end_src
 
 For more detailed overview about conditionals, check this
-[[https://realpython.com/python-conditional-statements/][tutorial from Real Python]].
+[[https://realpython.com/python-conditional-statements/][tutorial from
+Real Python]].

@@ -1,5 +1,5 @@
 #+TITLE: Pytest Fixtures
-#+PROPERTY: header-args:python :session *python-pytest-fixtures*
+#+PROPERTY: header-args:python :session *python-pytest-fixtures* :results output :notebook yes
 #+STARTUP: overview
 #+OPTIONS: toc:2 num:nil
 #+TODO: TODO(t) DOING(i) | DONE(d) SKIPPED(s)

@@ -1,5 +1,5 @@
 #+TITLE: Numbers Exercise
-#+PROPERTY: header-args:python :session *python-numbers-exercise*
+#+PROPERTY: header-args:python :session *python-numbers-exercise* :results output :notebook yes
 #+STARTUP: overview
 #+OPTIONS: toc:2 num:nil
 #+TODO: TODO(t) DOING(i) | DONE(d) SKIPPED(s)
@@ -31,7 +31,7 @@ assert result == 50
 :PROPERTIES:
 :CUSTOM_ID: 2-floating-point-pitfalls
 :END:
-Show that ~0.1 + 0.2 == 0.3~
+Show that =0.1 + 0.2 == 0.3=
 
 #+begin_src python
 # Your solution here

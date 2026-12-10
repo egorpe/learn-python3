@@ -1,5 +1,5 @@
 #+TITLE: Strings
-#+PROPERTY: header-args:python :session *python-strings*
+#+PROPERTY: header-args:python :session *python-strings* :results output :notebook yes
 #+STARTUP: overview
 #+OPTIONS: toc:2 num:nil
 #+TODO: TODO(t) DOING(i) | DONE(d) SKIPPED(s)
@@ -13,14 +13,13 @@ my_string = "Python is my favorite programming language!"
 #+end_src
 
 #+RESULTS:
-: None
 
 #+begin_src python
 my_string
 #+end_src
 
 #+RESULTS:
-: Python is my favorite programming language!
+: 'Python is my favorite programming language!'
 
 #+begin_src python
 type(my_string)
@@ -51,7 +50,7 @@ long_story
 #+end_src
 
 #+RESULTS:
-: Lorem ipsum dolor sit amet, consectetur adipiscing elit.Pellentesque eget tincidunt felis. Ut ac vestibulum est.In sed ipsum sit amet sapien scelerisque bibendum. Sed sagittis purus eu diam fermentum pellentesque.
+: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.Pellentesque eget tincidunt felis. Ut ac vestibulum est.In sed ipsum sit amet sapien scelerisque bibendum. Sed sagittis purus eu diam fermentum pellentesque.'
 
 ** =str.replace()=
 :PROPERTIES:
@@ -59,7 +58,7 @@ long_story
 :END:
 If you don't know how it works, you can always check the =help=:
 
-#+begin_src python :results output
+#+begin_src python
 help(str.replace)
 #+end_src
 
@@ -80,7 +79,7 @@ replace(self, old, new, /, count=-1) unbound builtins.str method
 
 This will not modify =my_string= because replace is not done in-place.
 
-#+begin_src python :results output
+#+begin_src python
 my_string.replace("a", "?")
 print(my_string)
 #+end_src
@@ -90,7 +89,7 @@ print(my_string)
 
 You have to store the return value of =replace= instead.
 
-#+begin_src python :results output
+#+begin_src python
 my_modified_string = my_string.replace("is", "will be")
 print(my_modified_string)
 #+end_src
@@ -102,7 +101,7 @@ print(my_modified_string)
 :PROPERTIES:
 :CUSTOM_ID: f-strings
 :END:
-#+begin_src python :results output
+#+begin_src python
 first_name = "John"
 last_name = "Doe"
 age = 88
@@ -114,7 +113,7 @@ print(f"I'm {age} years old.")
 : My name is John Doe, you can call me John.
 : I'm 88 years old.
 
-#+begin_src python :results output
+#+begin_src python
 print(f"Use '=' to also print the variable name like this: {age=}")
 #+end_src
 
@@ -133,9 +132,8 @@ cool_python_libs = ", ".join([pandas, numpy, requests])
 #+end_src
 
 #+RESULTS:
-: None
 
-#+begin_src python :results output
+#+begin_src python
 print(f"Some cool python libraries: {cool_python_libs}")
 #+end_src
 
@@ -144,7 +142,7 @@ print(f"Some cool python libraries: {cool_python_libs}")
 
 Alternative (not as [[http://docs.python-guide.org/en/latest/writing/style/#idioms][Pythonic]] and [[https://waymoot.org/home/python_string/][slower]]):
 
-#+begin_src python :results output
+#+begin_src python
 cool_python_libs = pandas + ", " + numpy + ", " + requests
 print(f"Some cool python libraries: {cool_python_libs}")
 
@@ -167,34 +165,33 @@ mixed_case = "PyTHoN hackER"
 #+end_src
 
 #+RESULTS:
-: None
 
 #+begin_src python
 mixed_case.upper()
 #+end_src
 
 #+RESULTS:
-: PYTHON HACKER
+: 'PYTHON HACKER'
 
 #+begin_src python
 mixed_case.lower()
 #+end_src
 
 #+RESULTS:
-: python hacker
+: 'python hacker'
 
 #+begin_src python
 mixed_case.title()
 #+end_src
 
 #+RESULTS:
-: Python Hacker
+: 'Python Hacker'
 
 ** =str.strip()=
 :PROPERTIES:
 :CUSTOM_ID: strstrip
 :END:
-#+begin_src python :results output
+#+begin_src python
 ugly_formatted = " \n \t Some story to tell "
 stripped = ugly_formatted.strip()
 
@@ -211,7 +208,7 @@ print(f"stripped: {stripped}")
 :PROPERTIES:
 :CUSTOM_ID: strsplit
 :END:
-#+begin_src python :results output
+#+begin_src python
 sentence = "three different words"
 words = sentence.split()
 print(words)
@@ -227,7 +224,7 @@ type(words)
 #+RESULTS:
 : <class 'list'>
 
-#+begin_src python :results output
+#+begin_src python
 secret_binary_data = "01001,101101,11100000"
 binaries = secret_binary_data.split(",")
 print(binaries)
@@ -240,30 +237,30 @@ print(binaries)
 :PROPERTIES:
 :CUSTOM_ID: calling-multiple-methods-in-a-row
 :END:
-#+begin_src python :results output
+#+begin_src python
 ugly_mixed_case = "   ThIS LooKs BAd "
-pretty = ugly_mixed_case.strip().lower().replace("bad", "good").title()
+pretty = ugly_mixed_case.strip().lower().replace("bad", "good")
 print(pretty)
 #+end_src
 
 #+RESULTS:
-: This Looks Good
+: this looks good
 
 Note that execution order is from left to right. Thus, this won't work:
 
-#+begin_src python :results output
-pretty = ugly_mixed_case.replace("bad", "good").strip().lower().title()
+#+begin_src python
+pretty = ugly_mixed_case.replace("bad", "good").strip().lower()
 print(pretty)
 #+end_src
 
 #+RESULTS:
-: This Looks Bad
+: this looks bad
 
 ** [[http://python-reference.readthedocs.io/en/latest/docs/str/escapes.html#escape-characters][Escape characters]]
 :PROPERTIES:
 :CUSTOM_ID: escape-characters
 :END:
-#+begin_src python :results output
+#+begin_src python
 two_lines = "First line\nSecond line"
 print(two_lines)
 #+end_src
@@ -272,7 +269,7 @@ print(two_lines)
 : First line
 : Second line
 
-#+begin_src python :results output
+#+begin_src python
 indented = "\tThis will be indented"
 print(indented)
 #+end_src

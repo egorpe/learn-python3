@@ -1,5 +1,5 @@
 #+TITLE: Dictionaries
-#+PROPERTY: header-args:python :session *python-dictionaries*
+#+PROPERTY: header-args:python :session *python-dictionaries* :results output :notebook yes
 #+STARTUP: overview
 #+OPTIONS: toc:2 num:nil
 #+TODO: TODO(t) DOING(i) | DONE(d) SKIPPED(s)
@@ -171,9 +171,7 @@ print(dict1)
 :CUSTOM_ID: the-keys-of-a-dict-have-to-be-immutable
 :END:
 Thus you can not use e.g. a =list= or a =dict= as key because they are
-mutable types
-
-:
+mutable types :
 
 #+begin_src python
 # bad_dict = {['my_list'], 'value'}  # Raises TypeError

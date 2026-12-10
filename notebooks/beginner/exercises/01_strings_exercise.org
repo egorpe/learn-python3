@@ -1,5 +1,5 @@
 #+TITLE: Strings Exercise
-#+PROPERTY: header-args:python :session *python-strings-exercise*
+#+PROPERTY: header-args:python :session *python-strings-exercise* :results output :notebook yes
 #+STARTUP: overview
 #+OPTIONS: toc:2 num:nil
 #+TODO: TODO(t) DOING(i) | DONE(d) SKIPPED(s)

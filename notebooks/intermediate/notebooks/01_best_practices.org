@@ -1,5 +1,5 @@
 #+TITLE: Best Practices
-#+PROPERTY: header-args:python :session *python-best-practices*
+#+PROPERTY: header-args:python :session *python-best-practices* :results output :notebook yes
 #+STARTUP: overview
 #+OPTIONS: toc:2 num:nil
 #+TODO: TODO(t) DOING(i) | DONE(d) SKIPPED(s)
@@ -26,8 +26,9 @@
 :CUSTOM_ID: tooling
 :END:
 =poetry= is currently the recommended tool for dependency management but
-[[https://packaging.python.org/guides/tool-recommendations/#application-dependency-management]["consider other tools such as pip when poetry does not meet your use case"]].
-If =poetry= doesn't fit your use case, I recommend using
+[[https://packaging.python.org/guides/tool-recommendations/#application-dependency-management]["consider
+other tools such as pip when poetry does not meet your use case"]]. If
+=poetry= doesn't fit your use case, I recommend using
 =virtualenvwrapper= for managing virtual environments and =pip= for
 package management. On the other hand, if you're working on only a
 couple of projects, built-in
@@ -101,7 +102,8 @@ Some reasons to use =pytest=:
 - [[https://docs.pytest.org/en/latest/example/markers.html][=markers=]]
   for splitting tests to different groups (e.g. smoke, run only on CI
   machine, etc) or skipping tests in certain conditions
-- [[https://docs.pytest.org/en/latest/goodpractices.html#test-discovery][Automatic test discovery]]
+- [[https://docs.pytest.org/en/latest/goodpractices.html#test-discovery][Automatic
+  test discovery]]
 - [[https://docs.pytest.org/en/latest/customize.html][Configurability]]
 - Active development of plugins, to mention a few:
   - [[https://pytest-cov.readthedocs.io/en/latest/][=pytest-cov=]] for
@@ -111,7 +113,8 @@ Some reasons to use =pytest=:
   - see [[https://github.com/pytest-dev][complete list]] of plugins
     maintained by =pytest=
 - Ease of
-  [[https://docs.pytest.org/en/latest/writing_plugins.html][writing own plugins]]
+  [[https://docs.pytest.org/en/latest/writing_plugins.html][writing own
+  plugins]]
 
 **** [[https://tox.readthedocs.io/en/latest/][=tox=]]
 :PROPERTIES:
@@ -196,10 +199,10 @@ each commit/push.
 - Fail the commit in case linting errors
 - Even exercise the test suite before the code ends up to remote (might
   be time consuming in most scenarios though)
-- Easy to configure
-  [[https://pre-commit.com/#new-hooks][your own hooks]]
-- And use the
-  [[https://github.com/pre-commit/pre-commit-hooks][existing ones]]
+- Easy to configure [[https://pre-commit.com/#new-hooks][your own
+  hooks]]
+- And use the [[https://github.com/pre-commit/pre-commit-hooks][existing
+  ones]]
 - There's also
   [[https://pre-commit.com/#pre-commit-during-push][pre-push option]]
 - Written in Python but supports also other languages, such as Ruby, Go,
@@ -260,7 +263,8 @@ templates.
 - Consistent development practices across all projects (project
   structure as well as e.g. =pre-commit=, =tox=, and CI configuration)
 - You can create one yourself or use some of the
-  [[https://cookiecutter.readthedocs.io/en/latest/readme.html#python][existing ones]]
+  [[https://cookiecutter.readthedocs.io/en/latest/readme.html#python][existing
+  ones]]
 - Written in Python but is applicable for non-Python projects as well,
   even non-programming related directory and file structures
 

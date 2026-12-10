@@ -1,5 +1,5 @@
 #+TITLE: File Io
-#+PROPERTY: header-args:python :session *python-file-io*
+#+PROPERTY: header-args:python :session *python-file-io* :results output :notebook yes
 #+STARTUP: overview
 #+OPTIONS: toc:2 num:nil
 #+TODO: TODO(t) DOING(i) | DONE(d) SKIPPED(s)
@@ -53,10 +53,10 @@ with open(file_path) as simple_file:
 The
 [[https://docs.python.org/3/reference/compound_stmts.html#the-with-statement][=with=]]
 statement is for obtaining a
-[[https://docs.python.org/3/reference/datamodel.html#with-statement-context-managers][context manager]]
-that will be used as an execution context for the commands inside the
-=with=. Context managers guarantee that certain operations are done when
-exiting the context.
+[[https://docs.python.org/3/reference/datamodel.html#with-statement-context-managers][context
+manager]] that will be used as an execution context for the commands
+inside the =with=. Context managers guarantee that certain operations
+are done when exiting the context.
 
 In this case, the context manager guarantees that =simple_file.close()=
 is implicitly called when exiting the context. This is a way to make

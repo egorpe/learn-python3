@@ -1,5 +1,5 @@
 #+TITLE: Testing1
-#+PROPERTY: header-args:python :session *python-testing1*
+#+PROPERTY: header-args:python :session *python-testing1* :results output :notebook yes
 #+STARTUP: overview
 #+OPTIONS: toc:2 num:nil
 #+TODO: TODO(t) DOING(i) | DONE(d) SKIPPED(s)
@@ -108,5 +108,5 @@ def test_sum_of_three_numbers():
     assert result == 10
 #+end_src
 
-Now go ahead and change the line ~assert result == 10~ such that the
+Now go ahead and change the line =assert result == 10= such that the
 assertion fails to see the output of a failed test.
