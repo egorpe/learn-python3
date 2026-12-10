@@ -1,5 +1,9 @@
 #+TITLE: Idiomatic Dicts
 #+PROPERTY: header-args:python :session *python-idiomatic-dicts*
+#+STARTUP: overview
+#+OPTIONS: toc:2 num:nil
+#+TODO: TODO(t) DOING(i) | DONE(d) SKIPPED(s)
+
 * Idiomatic dictionaries
 :PROPERTIES:
 :CUSTOM_ID: idiomatic-dictionaries

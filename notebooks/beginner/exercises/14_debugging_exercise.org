@@ -1,5 +1,9 @@
 #+TITLE: Debugging Exercise
 #+PROPERTY: header-args:python :session *python-debugging-exercise*
+#+STARTUP: overview
+#+OPTIONS: toc:2 num:nil
+#+TODO: TODO(t) DOING(i) | DONE(d) SKIPPED(s)
+
 * 1. Identifying bugs in code
 :PROPERTIES:
 :CUSTOM_ID: 1-identifying-bugs-in-code

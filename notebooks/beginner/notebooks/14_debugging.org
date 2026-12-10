@@ -1,5 +1,9 @@
 #+TITLE: Debugging
 #+PROPERTY: header-args:python :session *python-debugging*
+#+STARTUP: overview
+#+OPTIONS: toc:2 num:nil
+#+TODO: TODO(t) DOING(i) | DONE(d) SKIPPED(s)
+
 * Debugging with [[https://docs.python.org/3/library/pdb.html#module-pdb][=pdb=]]
 :PROPERTIES:
 :CUSTOM_ID: debugging-with-pdb

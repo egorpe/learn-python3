@@ -1,5 +1,9 @@
 #+TITLE: Std Lib1 Exercise
 #+PROPERTY: header-args:python :session *python-std-lib1-exercise*
+#+STARTUP: overview
+#+OPTIONS: toc:2 num:nil
+#+TODO: TODO(t) DOING(i) | DONE(d) SKIPPED(s)
+
 * 1. Playing with datetimes
 :PROPERTIES:
 :CUSTOM_ID: 1-playing-with-datetimes

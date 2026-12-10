@@ -1,5 +1,9 @@
 #+TITLE: Idiomatic Misc1
 #+PROPERTY: header-args:python :session *python-idiomatic-misc1*
+#+STARTUP: overview
+#+OPTIONS: toc:2 num:nil
+#+TODO: TODO(t) DOING(i) | DONE(d) SKIPPED(s)
+
 * Idiomatic Python - miscellaneous part 1
 :PROPERTIES:
 :CUSTOM_ID: idiomatic-python---miscellaneous-part-1

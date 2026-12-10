@@ -1,5 +1,9 @@
 #+TITLE: Best Practices
 #+PROPERTY: header-args:python :session *python-best-practices*
+#+STARTUP: overview
+#+OPTIONS: toc:2 num:nil
+#+TODO: TODO(t) DOING(i) | DONE(d) SKIPPED(s)
+
 * Best practices in development
 :PROPERTIES:
 :CUSTOM_ID: best-practices-in-development

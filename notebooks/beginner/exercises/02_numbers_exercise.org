@@ -1,5 +1,9 @@
 #+TITLE: Numbers Exercise
 #+PROPERTY: header-args:python :session *python-numbers-exercise*
+#+STARTUP: overview
+#+OPTIONS: toc:2 num:nil
+#+TODO: TODO(t) DOING(i) | DONE(d) SKIPPED(s)
+
 * 1. Creating formulas
 :PROPERTIES:
 :CUSTOM_ID: 1-creating-formulas

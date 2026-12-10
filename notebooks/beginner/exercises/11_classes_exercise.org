@@ -1,5 +1,9 @@
 #+TITLE: Classes Exercise
 #+PROPERTY: header-args:python :session *python-classes-exercise*
+#+STARTUP: overview
+#+OPTIONS: toc:2 num:nil
+#+TODO: TODO(t) DOING(i) | DONE(d) SKIPPED(s)
+
 * 1. Fill the missing pieces of the =Calculator= class
 :PROPERTIES:
 :CUSTOM_ID: 1-fill-the-missing-pieces-of-the-calculator-class

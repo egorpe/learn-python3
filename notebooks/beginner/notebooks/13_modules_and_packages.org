@@ -1,5 +1,9 @@
 #+TITLE: Modules And Packages
 #+PROPERTY: header-args:python :session *python-modules-and-packages*
+#+STARTUP: overview
+#+OPTIONS: toc:2 num:nil
+#+TODO: TODO(t) DOING(i) | DONE(d) SKIPPED(s)
+
 * [[https://docs.python.org/3/tutorial/modules.html#modules][Modules and packages]]
 :PROPERTIES:
 :CUSTOM_ID: modules-and-packages

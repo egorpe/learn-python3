@@ -52,7 +52,10 @@ function Pandoc(doc)
 
     table.insert(doc.blocks, 1, pandoc.RawBlock('org',
         '#+TITLE: ' .. title .. '\n' ..
-        '#+PROPERTY: header-args:python :session ' .. session .. '\n'))
+        '#+PROPERTY: header-args:python :session ' .. session .. '\n' ..
+        '#+STARTUP: overview' .. '\n' ..
+        '#+OPTIONS: toc:2 num:nil' .. '\n' ..
+        '#+TODO: TODO(t) DOING(i) | DONE(d) SKIPPED(s)' .. '\n\n'))
     return doc
 end
 LUA

@@ -1,5 +1,9 @@
 #+TITLE: Testing1
 #+PROPERTY: header-args:python :session *python-testing1*
+#+STARTUP: overview
+#+OPTIONS: toc:2 num:nil
+#+TODO: TODO(t) DOING(i) | DONE(d) SKIPPED(s)
+
 * Testing with [[https://docs.pytest.org/en/latest/][pytest]] - part 1
 :PROPERTIES:
 :CUSTOM_ID: testing-with-pytest---part-1

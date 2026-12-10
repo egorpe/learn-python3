@@ -1,5 +1,9 @@
 #+TITLE: Dictionaries Exercise
 #+PROPERTY: header-args:python :session *python-dictionaries-exercise*
+#+STARTUP: overview
+#+OPTIONS: toc:2 num:nil
+#+TODO: TODO(t) DOING(i) | DONE(d) SKIPPED(s)
+
 * 1. Populating a dictionary
 :PROPERTIES:
 :CUSTOM_ID: 1-populating-a-dictionary

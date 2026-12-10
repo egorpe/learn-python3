@@ -1,5 +1,9 @@
 #+TITLE: Dictionaries
 #+PROPERTY: header-args:python :session *python-dictionaries*
+#+STARTUP: overview
+#+OPTIONS: toc:2 num:nil
+#+TODO: TODO(t) DOING(i) | DONE(d) SKIPPED(s)
+
 * [[https://docs.python.org/3/library/stdtypes.html#dict][Dictionaries]]
 :PROPERTIES:
 :CUSTOM_ID: dictionaries

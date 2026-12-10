@@ -1,5 +1,9 @@
 #+TITLE: Recap1 Exercise
 #+PROPERTY: header-args:python :session *python-recap1-exercise*
+#+STARTUP: overview
+#+OPTIONS: toc:2 num:nil
+#+TODO: TODO(t) DOING(i) | DONE(d) SKIPPED(s)
+
 * 1. Super vowels
 :PROPERTIES:
 :CUSTOM_ID: 1-super-vowels

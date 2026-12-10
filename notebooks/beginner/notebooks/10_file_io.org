@@ -1,5 +1,9 @@
 #+TITLE: File Io
 #+PROPERTY: header-args:python :session *python-file-io*
+#+STARTUP: overview
+#+OPTIONS: toc:2 num:nil
+#+TODO: TODO(t) DOING(i) | DONE(d) SKIPPED(s)
+
 * [[https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files][File I/O]]
 :PROPERTIES:
 :CUSTOM_ID: file-io

@@ -1,5 +1,9 @@
 #+TITLE: Numbers
 #+PROPERTY: header-args:python :session *python-numbers*
+#+STARTUP: overview
+#+OPTIONS: toc:2 num:nil
+#+TODO: TODO(t) DOING(i) | DONE(d) SKIPPED(s)
+
 * [[https://docs.python.org/3/library/stdtypes.html#numeric-types-int-float-complex][Numbers]]
 :PROPERTIES:
 :CUSTOM_ID: numbers

@@ -1,5 +1,9 @@
 #+TITLE: Lists
 #+PROPERTY: header-args:python :session *python-lists*
+#+STARTUP: overview
+#+OPTIONS: toc:2 num:nil
+#+TODO: TODO(t) DOING(i) | DONE(d) SKIPPED(s)
+
 * [[https://docs.python.org/3/library/stdtypes.html#lists][Lists]]
 :PROPERTIES:
 :CUSTOM_ID: lists

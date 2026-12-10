@@ -1,5 +1,9 @@
 #+TITLE: Classes
 #+PROPERTY: header-args:python :session *python-classes*
+#+STARTUP: overview
+#+OPTIONS: toc:2 num:nil
+#+TODO: TODO(t) DOING(i) | DONE(d) SKIPPED(s)
+
 * [[https://docs.python.org/3/tutorial/classes.html#a-first-look-at-classes][Classes]]
 :PROPERTIES:
 :CUSTOM_ID: classes

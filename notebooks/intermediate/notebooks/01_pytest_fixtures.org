@@ -1,5 +1,9 @@
 #+TITLE: Pytest Fixtures
 #+PROPERTY: header-args:python :session *python-pytest-fixtures*
+#+STARTUP: overview
+#+OPTIONS: toc:2 num:nil
+#+TODO: TODO(t) DOING(i) | DONE(d) SKIPPED(s)
+
 * Efficient use of =pytest= fixtures
 :PROPERTIES:
 :CUSTOM_ID: efficient-use-of-pytest-fixtures

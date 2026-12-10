@@ -1,5 +1,9 @@
 #+TITLE: Std Lib
 #+PROPERTY: header-args:python :session *python-std-lib*
+#+STARTUP: overview
+#+OPTIONS: toc:2 num:nil
+#+TODO: TODO(t) DOING(i) | DONE(d) SKIPPED(s)
+
 * Goodies of the [[https://docs.python.org/3/library/#the-python-standard-library][Python Standard Library]]
 :PROPERTIES:
 :CUSTOM_ID: goodies-of-the-python-standard-library

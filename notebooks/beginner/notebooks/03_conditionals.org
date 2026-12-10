@@ -1,5 +1,9 @@
 #+TITLE: Conditionals
 #+PROPERTY: header-args:python :session *python-conditionals*
+#+STARTUP: overview
+#+OPTIONS: toc:2 num:nil
+#+TODO: TODO(t) DOING(i) | DONE(d) SKIPPED(s)
+
 * Conditionals
 :PROPERTIES:
 :CUSTOM_ID: conditionals

@@ -1,5 +1,9 @@
 #+TITLE: Project Structure
 #+PROPERTY: header-args:python :session *python-project-structure*
+#+STARTUP: overview
+#+OPTIONS: toc:2 num:nil
+#+TODO: TODO(t) DOING(i) | DONE(d) SKIPPED(s)
+
 * Project structure
 :PROPERTIES:
 :CUSTOM_ID: project-structure

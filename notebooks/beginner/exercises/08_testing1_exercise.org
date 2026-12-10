@@ -1,5 +1,9 @@
 #+TITLE: Testing1 Exercise
 #+PROPERTY: header-args:python :session *python-testing1-exercise*
+#+STARTUP: overview
+#+OPTIONS: toc:2 num:nil
+#+TODO: TODO(t) DOING(i) | DONE(d) SKIPPED(s)
+
 #+begin_src python
 # Let's make sure pytest and ipytest packages are installed
 # ipytest is required for running pytest inside Jupyter notebooks
