@@ -18,6 +18,10 @@ print(f"type: {type(my_first_function)}")
 my_first_function()  # Calling a function
 #+end_src
 
+#+RESULTS:
+: type: <class 'function'>
+: Hello world!
+
 *** Arguments
 :PROPERTIES:
 :CUSTOM_ID: arguments
@@ -30,6 +34,9 @@ def greet_us(name1, name2):
 greet_us("John Doe", "Superman")
 #+end_src
 
+#+RESULTS:
+: Hello John Doe and Superman!
+
 #+begin_src python
 # Function with return value
 def strip_and_lowercase(original):
@@ -41,6 +48,9 @@ uggly_string = "  MixED CaSe "
 pretty = strip_and_lowercase(uggly_string)
 print(f"pretty: {pretty}")
 #+end_src
+
+#+RESULTS:
+: pretty: mixed case
 
 *** Keyword arguments
 :PROPERTIES:
@@ -61,6 +71,12 @@ print(my_fancy_calculation(third=1, first=3, second=2))
 # You can mix arguments and keyword arguments but you have to start with arguments
 print(my_fancy_calculation(3, third=1, second=2))
 #+end_src
+
+#+RESULTS:
+: 4
+: 4
+: 4
+: 4
 
 *** Default arguments
 :PROPERTIES:
@@ -83,6 +99,10 @@ print(person1)
 print(person2)
 #+end_src
 
+#+RESULTS:
+: {'name': 'John Doe', 'age': 82, 'salary': 300}
+: {'name': 'Lisa Doe', 'age': 22, 'salary': 10000, 'job': 'hacker'}
+
 *Don't use mutable objects as default arguments!*
 
 #+begin_src python
@@ -98,6 +118,13 @@ print(append_if_multiple_of_five(123))
 print(append_if_multiple_of_five(123, []))
 print(append_if_multiple_of_five(123))
 #+end_src
+
+#+RESULTS:
+: [100]
+: [100, 105]
+: [100, 105]
+: []
+: [100, 105]
 
 Here's how you can achieve desired behavior:
 
@@ -117,6 +144,13 @@ print(append_if_multiple_of_five(123, []))
 print(append_if_multiple_of_five(123))
 #+end_src
 
+#+RESULTS:
+: [100]
+: [105]
+: []
+: []
+: []
+
 *** Docstrings
 :PROPERTIES:
 :CUSTOM_ID: docstrings
@@ -131,6 +165,14 @@ def print_sum(val1, val2):
 
 print(help(print_sum))
 #+end_src
+
+#+RESULTS:
+: Help on function print_sum in module __main__:
+:
+: print_sum(val1, val2)
+:     Function which prints the sum of given arguments.
+:
+: None
 
 #+begin_src python
 def calculate_sum(val1, val2):
@@ -150,6 +192,23 @@ def calculate_sum(val1, val2):
 print(help(calculate_sum))
 #+end_src
 
+#+RESULTS:
+#+begin_example
+Help on function calculate_sum in module __main__:
+
+calculate_sum(val1, val2)
+    This is a longer docstring defining also the args and the return value.
+
+    Args:
+        val1: The first parameter.
+        val2: The second parameter.
+
+    Returns:
+        The sum of val1 and val2.
+
+None
+#+end_example
+
 *** [[https://docs.python.org/3/reference/simple_stmts.html#the-pass-statement][=pass=]] statement
 :PROPERTIES:
 :CUSTOM_ID: pass-statement
@@ -167,3 +226,5 @@ def my_function(some_argument):
 def my_other_function():
     pass
 #+end_src
+
+#+RESULTS:

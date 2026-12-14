@@ -68,6 +68,19 @@ import ipytest
 ipytest.autoconfig()
 #+end_src
 
+We don't use Jupyter so we do things differently.
+
+#+begin_src python
+import ipytest
+
+ipytest.autoconfig(
+    magics=False,
+    rewrite_asserts=False
+)
+#+end_src
+
+#+RESULTS:
+
 ** =pytest= test cases
 :PROPERTIES:
 :CUSTOM_ID: pytest-test-cases
@@ -79,6 +92,8 @@ which we want to write a test.
 def sum_of_three_numbers(num1, num2, num3):
     return num1 + num2 + num3
 #+end_src
+
+#+RESULTS:
 
 Pytest test cases are actually quite similar as you have already seen in
 the exercises. Most of the exercises are structured like pytest test
@@ -100,13 +115,17 @@ def test_sum_of_three_numbers():
     num1 = 2
     num2 = 3
     num3 = 5
-    
+
     # 2. Call the functionality you want to test
     result = sum_of_three_numbers(num1, num2, num3)
-    
+
     # 3. Verify that the outcome is expected
     assert result == 10
 #+end_src
+
+#+RESULTS:
+: .                                                                                            [100%]
+: <ExitCode.OK: 0>
 
 Now go ahead and change the line =assert result == 10= such that the
 assertion fails to see the output of a failed test.
