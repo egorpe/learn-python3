@@ -18,6 +18,15 @@ for item in my_list:
     print(item)
 #+end_src
 
+#+RESULTS:
+: 1
+: 2
+: 3
+: 4
+: Python
+: is
+: neat
+
 *** =break=
 :PROPERTIES:
 :CUSTOM_ID: break
@@ -30,6 +39,12 @@ for item in my_list:
         break
     print(item)
 #+end_src
+
+#+RESULTS:
+: 1
+: 2
+: 3
+: 4
 
 *** =continue=
 :PROPERTIES:
@@ -45,6 +60,14 @@ for item in my_list:
     print(item)
 #+end_src
 
+#+RESULTS:
+: 2
+: 3
+: 4
+: Python
+: is
+: neat
+
 *** =enumerate()=
 :PROPERTIES:
 :CUSTOM_ID: enumerate
@@ -56,6 +79,15 @@ for idx, val in enumerate(my_list):
     print(f"idx: {idx}, value: {val}")
 #+end_src
 
+#+RESULTS:
+: idx: 0, value: 1
+: idx: 1, value: 2
+: idx: 2, value: 3
+: idx: 3, value: 4
+: idx: 4, value: Python
+: idx: 5, value: is
+: idx: 6, value: neat
+
 ** Looping dictionaries
 :PROPERTIES:
 :CUSTOM_ID: looping-dictionaries
@@ -66,10 +98,20 @@ for val in my_dict:
     print(val)
 #+end_src
 
+#+RESULTS:
+: hacker
+: age
+: name
+
 #+begin_src python
 for key, val in my_dict.items():
     print(f"{key}={val}")
 #+end_src
+
+#+RESULTS:
+: hacker=True
+: age=72
+: name=John Doe
 
 ** =range()=
 :PROPERTIES:
@@ -80,12 +122,31 @@ for number in range(5):
     print(number)
 #+end_src
 
+#+RESULTS:
+: 0
+: 1
+: 2
+: 3
+: 4
+
 #+begin_src python
 for number in range(2, 5):
     print(number)
 #+end_src
 
+#+RESULTS:
+: 2
+: 3
+: 4
+
 #+begin_src python
 for number in range(0, 10, 2):  # last one is step
     print(number)
 #+end_src
+
+#+RESULTS:
+: 0
+: 2
+: 4
+: 6
+: 8

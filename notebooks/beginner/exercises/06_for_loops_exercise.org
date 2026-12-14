@@ -14,35 +14,53 @@ Fill the =____= parts in the code below.
 words = ["PYTHON", "JOHN", "chEEse", "hAm", "DOE", "123"]
 upper_case_words = []
 
-for ____ in words:
-    if ____.isupper():
-        ____.append(____)
+for word in words:
+    if word.isupper():
+        upper_case_words.append(word)
 #+end_src
+
+#+RESULTS:
 
 #+begin_src python
 assert upper_case_words == ["PYTHON", "JOHN", "DOE"]
+"All assertions pass"
 #+end_src
+
+#+RESULTS:
+: 'All assertions pass'
 
 * 2. Calculate the sum of dict values
 :PROPERTIES:
 :CUSTOM_ID: 2-calculate-the-sum-of-dict-values
 :END:
 Calculate the sum of the values in =magic_dict= by taking only into
-account numeric values (hint: see
-[[https://docs.python.org/3/library/functions.html#isinstance][isinstance]]).
+account numeric values (hint: see [[https://docs.python.org/3/library/functions.html#isinstance][isinstance]]).
 
 #+begin_src python
 magic_dict = dict(val1=44, val2="secret value", val3=55.0, val4=1)
 #+end_src
 
+#+RESULTS:
+
 #+begin_src python
 # Your implementation
-sum_of_values =     
+sum_of_values = 0
+for __, val in magic_dict.items():
+    if isinstance(val, (int, float)):
+        sum_of_values += val
+print(sum_of_values)
 #+end_src
+
+#+RESULTS:
+: 100.0
 
 #+begin_src python
 assert sum_of_values == 100
+"All assertions pass"
 #+end_src
+
+#+RESULTS:
+: 'All assertions pass'
 
 * 3. Create a list of strings based on a list of numbers
 :PROPERTIES:
@@ -61,10 +79,25 @@ The rules:
 numbers = [1, 3, 4, 6, 81, 80, 100, 95]
 #+end_src
 
+#+RESULTS:
+
 #+begin_src python
 # Your implementation
-my_list = 
+my_list = []
+for num in numbers:
+    val = ""
+    if num % 5 == 0:
+        val += "five "
+    if num % 2 == 0:
+        val += "even"
+    else:
+        val += "odd"
+    my_list.append(val)
+
 #+end_src
+
+#+RESULTS:
+: ['odd', 'odd', 'even', 'even', 'odd', 'five even', 'five even', 'five odd']
 
 #+begin_src python
 assert my_list == [
@@ -77,4 +110,8 @@ assert my_list == [
     "five even",
     "five odd",
 ]
+"All assertions pass"
 #+end_src
+
+#+RESULTS:
+: 'All assertions pass'
