@@ -18,6 +18,19 @@ import ipytest
 ipytest.autoconfig()
 #+end_src
 
+We are not using =IPython= so we initialise differently.
+
+#+begin_src python
+import ipytest
+
+ipytest.autoconfig(
+    magics=False,
+    rewrite_asserts=False
+)
+#+end_src
+
+#+RESULTS:
+
 * 1. Creating your first test case
 :PROPERTIES:
 :CUSTOM_ID: 1-creating-your-first-test-case
@@ -37,9 +50,19 @@ def get_divisible_by_five(numbers):
     return result
 #+end_src
 
+#+RESULTS:
+
 #+begin_src python
 %%ipytest
 
 def test_get_divisible_by_five():
     # Your implementation here
+    assert get_divisible_by_five([]) == []
+    assert get_divisible_by_five([25, 30, 21, 43]) == [25, 30]
+    assert get_divisible_by_five([43, 21 ,35]) == [35]
+    assert get_divisible_by_five([43, 21]) == []
 #+end_src
+
+#+RESULTS:
+: .                                                                                            [100%]
+: <ExitCode.OK: 0>
