@@ -17,12 +17,23 @@ class MyFirstClass:
         print(f"Hello {self.name}!")
 #+end_src
 
+#+RESULTS:
+
 #+begin_src python
 my_instance = MyFirstClass("John Doe")
 print(f"my_instance: {my_instance}")
 print(f"type: {type(my_instance)}")
 print(f"my_instance.name: {my_instance.name}")
+MyFirstClass("John Doe").burp()
+my_instance.burp()
 #+end_src
+
+#+RESULTS:
+: my_instance: <__main__.MyFirstClass object at 0x1075e3ed0>
+: type: <class '__main__.MyFirstClass'>
+: my_instance.name: John Doe
+: Hello burp!
+: Hello burp!
 
 ** Methods
 :PROPERTIES:
@@ -35,6 +46,9 @@ as functions.
 alice = MyFirstClass(name="Alice")
 alice.greet()
 #+end_src
+
+#+RESULTS:
+: Hello Alice!
 
 *** =__init__()=
 :PROPERTIES:
@@ -53,6 +67,11 @@ print("creating instance of Example")
 example = Example()
 print("instance created")
 #+end_src
+
+#+RESULTS:
+: creating instance of Example
+: Now we are inside __init__
+: instance created
 
 =__init__()= is typically used for initialising instance variables of
 your class. These can be listed as arguments after =self=. To be able to
@@ -74,6 +93,9 @@ class Example:
 e = Example("abc", 123)
 e.print_variables()
 #+end_src
+
+#+RESULTS:
+: abc 123
 
 *** =__str__()=
 :PROPERTIES:
@@ -98,6 +120,9 @@ class Person:
 jack = Person("Jack", 82)
 print(f"This is the string presentation of jack: {jack}")
 #+end_src
+
+#+RESULTS:
+: This is the string presentation of jack: Person: Jack
 
 ** Class variables vs instance variables
 :PROPERTIES:
@@ -135,6 +160,10 @@ inst1.show_info()
 inst2.show_info()
 #+end_src
 
+#+RESULTS:
+: instance_variable: foo, name: Modified name, description: Just an example of a simple class
+: instance_variable: bar, name: Modified name, description: Just an example of a simple class
+
 ** Public vs private
 :PROPERTIES:
 :CUSTOM_ID: public-vs-private
@@ -162,6 +191,8 @@ example_person = Person(age=15)
 # example_person.age = 16
 #+end_src
 
+#+RESULTS:
+
 If you want the =age= to be readable but not writable, you can use
 =property=:
 
@@ -181,6 +212,9 @@ print(example_person.age)
 # But not this:
 # example_person.age = 16
 #+end_src
+
+#+RESULTS:
+: 15
 
 This way you can have a controlled access to the instance variables of
 your class:
@@ -202,6 +236,9 @@ class Person:
 example_person = Person(age=15)
 example_person.celebrate_birthday()
 #+end_src
+
+#+RESULTS:
+: Happy bday for 16 years old!
 
 ** Introduction to inheritance
 :PROPERTIES:
@@ -228,6 +265,8 @@ class Cat(Animal):
         return "fish"
 #+end_src
 
+#+RESULTS:
+
 #+begin_src python
 dog = Dog()
 dog.greet()
@@ -237,3 +276,9 @@ cat = Cat()
 cat.greet()
 print(f"Cat's favorite food is {cat.favorite_food}")
 #+end_src
+
+#+RESULTS:
+: wof wof
+: Dog's favorite food is beef
+: Hello, I am an animal
+: Cat's favorite food is fish

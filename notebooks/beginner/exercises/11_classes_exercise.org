@@ -13,22 +13,28 @@ assertions.
 
 #+begin_src python
 class Calculator:
-    def __init__(self, var1, ____):
-        self.____ = var1
-        self.____ = _____
+    def __init__(self, var1, var2):
+        self._var1 = var1
+        self._var2 = var2
 
     def calculate_power(self):
-        return self.____**____.____
+        return self._var1**self._var2
 
-    def calculate_sum(____, var3):
-        return ____.____ + ____.____ + var3
+    def calculate_sum(self, var3):
+        return self._var1 + self._var2 + var3
 #+end_src
+
+#+RESULTS:
 
 #+begin_src python
 calc = Calculator(2, 3)
 assert calc.calculate_power() == 8
 assert calc.calculate_sum(4) == 9
+"All assertions pass"
 #+end_src
+
+#+RESULTS:
+: 'All assertions pass'
 
 * 2. Finalize =StringManipulator= class
 :PROPERTIES:
@@ -38,23 +44,25 @@ Fill =____= pieces and create implementation for =stripped_title()=.
 
 #+begin_src python
 class StringManipulator:
-    """____"""
-    
-    category = ____
-    
+    """Docstring of StringManipulator"""
+
+    category = "Manipulator"
+
     def __init__(self, original):
-        self.string = ____
-        
+        self.string = original
+
     def reverse_words(self):
-        words = self.string.____
-        self.string = ' '.join(reversed(____))
-        
+        words = self.string.split()
+        self.string = ' '.join(reversed(words))
+
     def make_title(self):
-        # Create implementation for this
-        
-    def get_manipulated(____):
-        return self._____
+        self.string = self.string.title()
+
+    def get_manipulated(self):
+        return self.string
 #+end_src
+
+#+RESULTS:
 
 #+begin_src python
 assert StringManipulator.__doc__ == "Docstring of StringManipulator"
@@ -67,7 +75,12 @@ assert str_manip.get_manipulated() == "pyThON cOOL"
 
 str_manip.make_title()
 assert str_manip.get_manipulated() == "Python Cool"
+
+"All assertions pass"
 #+end_src
+
+#+RESULTS:
+: 'All assertions pass'
 
 * 3. Create =Dog= class
 :PROPERTIES:
@@ -84,8 +97,20 @@ Create =Dog= class which has the following specification:
 
 #+begin_src python
 class Dog:
-    # Your implementation here
+    def __init__(self):
+        self._energy = 10
+
+    def bark(self):
+        self._energy -= 1
+
+    def sleep(self):
+        self._energy += 2
+
+    def get_energy(self):
+        return self._energy
 #+end_src
+
+#+RESULTS:
 
 #+begin_src python
 doge = Dog()
@@ -101,4 +126,9 @@ assert doge.get_energy() == 9
 
 another_doge = Dog()
 assert another_doge.get_energy() == 10
+
+"All assertions pass"
 #+end_src
+
+#+RESULTS:
+: 'All assertions pass'
