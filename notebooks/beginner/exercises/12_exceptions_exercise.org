@@ -15,15 +15,17 @@ should be ignored from the sum.
 
 #+begin_src python
 def sum_of_list(values):
-    ____ = 0
+    sum = 0
     for val in values:
-        ____:
+        try:
             numeric_val = float(val)
-        ____ ____ as e:
-            ____
-        ____ += numeric_val
-    return ____
+            sum += numeric_val
+        except Exception as e:
+            print(f"[ERR00001]: {e}")
+    return sum
 #+end_src
+
+#+RESULTS:
 
 #+begin_src python
 list1 = [1, 2, 3]
@@ -39,7 +41,20 @@ assert sum_of_list(list3) == 1
 assert sum_of_list(list4) == 0
 assert sum_of_list(list5) == 0
 assert sum_of_list(nasty_list) == 0
+
+"All assertions pass"
 #+end_src
+
+#+RESULTS:
+: [ERR00001]: could not convert string to float: ''
+: [ERR00001]: could not convert string to float: 'John'
+: [ERR00001]: could not convert string to float: 'Doe'
+: [ERR00001]: could not convert string to float: 'was'
+: [ERR00001]: could not convert string to float: 'here'
+: [ERR00001]: float() argument must be a string or a real number, not 'KeyError'
+: [ERR00001]: float() argument must be a string or a real number, not 'list'
+: [ERR00001]: float() argument must be a string or a real number, not 'dict'
+: 'All assertions pass'
 
 * 2. Using custom exceptions
 :PROPERTIES:
@@ -53,7 +68,15 @@ anything.
 
 #+begin_src python
 # Your implementation here
+class TooLongString(Exception):
+    pass
+
+def verify_short_string(string: str):
+    if len(string) > 10:
+        raise TooLongString("String is longer than 10")
 #+end_src
+
+#+RESULTS:
 
 #+begin_src python
 # These should not raise
@@ -69,4 +92,9 @@ except TooLongString as e:
 else:
     # This means that there was no exception
     assert False
+
+"Tests pass"
 #+end_src
+
+#+RESULTS:
+: 'Tests pass'

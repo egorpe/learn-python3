@@ -14,8 +14,14 @@ access a nonexistent key in a dictionary, =KeyError= is raised.
 
 #+begin_src python
 empty_dict = {}
-# empty_dict['key']  # Uncomment to see the traceback
+empty_dict['key']  # Uncomment to see the traceback
 #+end_src
+
+#+RESULTS:
+: Traceback (most recent call last):
+:   File "<string>", line 19, in <module>
+:   File "<org-babel>", line 2, in <module>
+: KeyError: 'key'
 
 ** =try-except= structure
 :PROPERTIES:
@@ -36,6 +42,10 @@ except FileNotFoundError as e:
     print(f"Uups, file: {file_name} not found")
     print(f"Exception: {e} was raised")
 #+end_src
+
+#+RESULTS:
+: Uups, file: not_existing.txt not found
+: Exception: [Errno 2] No such file or directory: 'not_existing.txt' was raised
 
 If you don't know the type of exceptions that a code block can possibly
 raise, you can use =Exception= which catches all exceptions. In
@@ -65,6 +75,13 @@ result3 = calculate_division(3, 0)
 print(f"result3: {result3}")
 #+end_src
 
+#+RESULTS:
+: result1: 1.0
+: Exception: unsupported operand type(s) for /: 'int' and 'str'
+: result2: 0
+: Can't divide by zero
+: result3: 0
+
 =try-except= can be also in outer scope:
 
 #+begin_src python
@@ -77,6 +94,9 @@ try:
 except Exception as e:
     print(e)
 #+end_src
+
+#+RESULTS:
+: unsupported operand type(s) for /: 'int' and 'str'
 
 ** Creating your custom exceptions
 :PROPERTIES:
@@ -104,5 +124,12 @@ def secret_calculation(number1, number2):
 
 
 # Uncomment to see the traceback
-# result = secret_calculation(-1, 1)
+result = secret_calculation(-1, 1)
 #+end_src
+
+#+RESULTS:
+: Traceback (most recent call last):
+:   File "<string>", line 19, in <module>
+:   File "<org-babel>", line 19, in <module>
+:   File "<org-babel>", line 13, in secret_calculation
+: NegativeNumbersNotSupported: Negative number in at least one of the parameters: -1, 1
