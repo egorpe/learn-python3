@@ -14,6 +14,8 @@ WORKING_DIR = Path.cwd()
 DATA_DIR = WORKING_DIR.parent / "data"
 #+end_src
 
+#+RESULTS:
+
 * 1. Sum numbers listed in a file
 :PROPERTIES:
 :CUSTOM_ID: 1-sum-numbers-listed-in-a-file
@@ -26,17 +28,23 @@ contains exactly one numeric value.
 #+begin_src python
 def sum_numbers_in_file(input_file):
     total = 0
-    with ____(input_file) as ____:
-        for line in ____:
-            ____ = line.strip()  # Remove potential white space
-            total += float(____)
-    return _____
+    with open(input_file) as numbers:
+        for line in numbers:
+            line = line.strip()  # Remove potential white space
+            total += float(line)
+    return total
 #+end_src
+
+#+RESULTS:
 
 #+begin_src python
 in_file = DATA_DIR / "numbers.txt"
 assert sum_numbers_in_file(in_file) == 189.5
+"All Asserions pass"
 #+end_src
+
+#+RESULTS:
+: 'All Asserions pass'
 
 * 2. Reading first word from each line of a file
 :PROPERTIES:
@@ -49,7 +57,16 @@ list should contain an empty string for that line.
 
 #+begin_src python
 # Your implementation here
+def find_first_words(input_file):
+    result = []
+    with open(input_file) as words_file:
+        for line in words_file:
+            line = line.strip()
+            result.append(line.split(maxsplit=1)[0] if line else "")
+    return result
 #+end_src
+
+#+RESULTS:
 
 #+begin_src python
 in_file1 = DATA_DIR / "simple_file.txt"
@@ -60,4 +77,8 @@ assert find_first_words(in_file1) == expected_file_1
 
 expected_file_2 = ["The", "", "First", "nonsense", "", "Then"]
 assert find_first_words(in_file2) == expected_file_2
+"All assertions pass"
 #+end_src
+
+#+RESULTS:
+: 'All assertions pass'

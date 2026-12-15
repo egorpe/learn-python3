@@ -28,6 +28,11 @@ data_dir = current_dir.parent / "data"
 print(f"data directory: {data_dir}")
 #+end_src
 
+#+RESULTS:
+: current file: <redacted>
+: current directory: <redacted>
+: data directory: <redacted>
+
 *** Checking if path exists
 :PROPERTIES:
 :CUSTOM_ID: checking-if-path-exists
@@ -37,6 +42,11 @@ print(f"exists: {data_dir.exists()}")
 print(f"is file: {data_dir.is_file()}")
 print(f"is directory: {data_dir.is_dir()}")
 #+end_src
+
+#+RESULTS:
+: exists: True
+: is file: False
+: is directory: True
 
 ** Reading files
 :PROPERTIES:
@@ -50,13 +60,16 @@ with open(file_path) as simple_file:
         print(line.strip())
 #+end_src
 
-The
-[[https://docs.python.org/3/reference/compound_stmts.html#the-with-statement][=with=]]
-statement is for obtaining a
-[[https://docs.python.org/3/reference/datamodel.html#with-statement-context-managers][context
-manager]] that will be used as an execution context for the commands
-inside the =with=. Context managers guarantee that certain operations
-are done when exiting the context.
+#+RESULTS:
+: First line
+: Second line
+: Third
+: And so the story goes!
+
+The [[https://docs.python.org/3/reference/compound_stmts.html#the-with-statement][=with=]] statement is for obtaining a [[https://docs.python.org/3/reference/datamodel.html#with-statement-context-managers][context manager]] that will be
+used as an execution context for the commands inside the =with=.
+Context managers guarantee that certain operations are done when exiting
+the context.
 
 In this case, the context manager guarantees that =simple_file.close()=
 is implicitly called when exiting the context. This is a way to make
@@ -77,6 +90,12 @@ for line in simple_file:
 simple_file.close()  # This has to be called explicitly
 #+end_src
 
+#+RESULTS:
+: First line
+: Second line
+: Third
+: And so the story goes!
+
 ** Writing files
 :PROPERTIES:
 :CUSTOM_ID: writing-files
@@ -88,6 +107,8 @@ with open(new_file_path, "w") as my_file:
     my_file.write("This is my first file that I wrote with Python.")
 #+end_src
 
+#+RESULTS:
+
 Now go and check that there is a new_file.txt in the data directory.
 After that you can delete the file by:
 
@@ -95,3 +116,5 @@ After that you can delete the file by:
 if new_file_path.exists():  # make sure it's there
     new_file_path.unlink()
 #+end_src
+
+#+RESULTS:
